@@ -8,7 +8,7 @@ import { projects } from '../data/site';
     <div class="grid">
       {
         projects.map((p) => (
-          <article class:list={['card', 'hud', { featured: p.featured }]}>
+          <article class:list={['card', { featured: p.featured }]}>
             {p.media && p.media.length > 0 && (
               <div class="media-wrap" data-media>
               <div class="media">
@@ -167,7 +167,7 @@ import { projects } from '../data/site';
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   .card {
@@ -175,28 +175,19 @@ import { projects } from '../data/site';
     flex-direction: column;
     background: var(--bg-elev);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 10px;
     overflow: visible;
-    transition:
-      transform 0.15s,
-      border-color 0.15s,
-      box-shadow 0.15s;
+    transition: border-color 0.2s;
   }
 
   .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--muted);
-    box-shadow: 0 0 24px rgba(var(--accent-rgb), 0.12);
-  }
-
-  .card.featured {
     border-color: var(--slate);
   }
 
   /* media: full-bleed at the top of the card */
   .media-wrap {
     border-bottom: 1px solid var(--border);
-    border-radius: 4px 4px 0 0;
+    border-radius: 10px 10px 0 0;
     overflow: hidden;
   }
 
@@ -309,7 +300,7 @@ import { projects } from '../data/site';
     display: flex;
     flex-direction: column;
     flex: 1;
-    padding: 1.25rem 1.5rem 1.5rem;
+    padding: 1.5rem 1.6rem 1.6rem;
     container: card-body / inline-size;
   }
 
@@ -387,8 +378,8 @@ import { projects } from '../data/site';
     align-items: center;
     gap: 0.55rem;
     padding: 0.55rem 0.95rem;
-    border: 1px solid var(--muted);
-    border-radius: 4px;
+    border: 1px solid var(--slate);
+    border-radius: 999px;
     font-family: var(--font-mono);
     font-size: 0.85rem;
     font-weight: 500;
@@ -396,14 +387,12 @@ import { projects } from '../data/site';
     background: rgba(var(--accent-rgb), 0.06);
     transition:
       background 0.15s,
-      color 0.15s,
-      box-shadow 0.15s;
+      color 0.15s;
   }
 
   .code-btn:hover {
     background: var(--chrome);
     color: var(--bg);
-    box-shadow: 0 0 16px var(--glow);
     text-decoration: none;
   }
 
@@ -416,7 +405,7 @@ import { projects } from '../data/site';
   }
 
   .code-btn.ghost {
-    border-color: var(--slate);
+    border-color: var(--border);
     background: transparent;
   }
 

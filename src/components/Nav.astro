@@ -16,12 +16,9 @@ const links = [
     </a>
     <ul>
       {
-        links.map((l, i) => (
+        links.map((l) => (
           <li>
-            <a href={l.href}>
-              <span class="num">0{i + 1}.</span>
-              {l.label}
-            </a>
+            <a href={l.href}>{l.label}</a>
           </li>
         ))
       }
@@ -47,6 +44,13 @@ const links = [
     meta?.setAttribute('content', light ? '#f4f4f2' : '#000000');
   };
   sync();
+
+  // hairline under the nav only once the page has scrolled
+  const header = document.querySelector('header')!;
+  const onScroll = () => header.classList.toggle('scrolled', scrollY > 8);
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
   btn.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
@@ -64,7 +68,12 @@ const links = [
     z-index: 10;
     background: var(--nav-bg);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  header.scrolled {
+    border-bottom-color: var(--border);
   }
 
   nav {
@@ -93,20 +102,12 @@ const links = [
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 8px var(--accent);
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      opacity: 0.35;
-    }
+    background: var(--muted);
   }
 
   ul {
     display: flex;
-    gap: 1.5rem;
+    gap: 2rem;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -117,13 +118,8 @@ const links = [
   }
 
   ul a:hover {
-    color: var(--accent);
+    color: var(--text);
     text-decoration: none;
-  }
-
-  .num {
-    color: var(--slate);
-    margin-right: 0.25rem;
   }
 
   .theme-item {
@@ -148,8 +144,7 @@ const links = [
   }
 
   .theme-switch:hover {
-    border-color: var(--chrome);
-    box-shadow: 0 0 10px var(--glow);
+    border-color: var(--muted);
   }
 
   .knob {
@@ -198,9 +193,6 @@ const links = [
   @media (max-width: 640px) {
     ul {
       gap: 0.9rem;
-    }
-    .num {
-      display: none;
     }
     .logo {
       display: none;

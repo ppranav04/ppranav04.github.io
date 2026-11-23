@@ -11,7 +11,7 @@ import Contributions from './Contributions.astro';
         <div class="prompt-line" aria-hidden="true">
           <span class="prompt">$</span> whoami
         </div>
-        <h1 class="display">{profile.name}.<span class="cursor">_</span></h1>
+        <h1 class="display">{profile.name}.</h1>
         {profile.descriptors.length > 0 && (
           <p class="descriptors display" aria-label={profile.descriptors.join(' ')}>
             {profile.descriptors.map((d) => <span>{d}</span>)}
@@ -61,14 +61,14 @@ import Contributions from './Contributions.astro';
 
 <style>
   .hero {
-    padding: 4.5rem 0 3rem;
+    padding: 2rem 0 0;
   }
 
   .intro {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
-    gap: 3rem;
+    gap: 4rem;
   }
 
   /* top of the photo lines up with the name: skip the "$ whoami" line (font-size x line-height + margin) */
@@ -91,17 +91,6 @@ import Contributions from './Contributions.astro';
     font-size: clamp(3.5rem, 11vw, 7rem);
     margin: 0;
     color: var(--text);
-  }
-
-  .cursor {
-    color: var(--text);
-    animation: blink 1.1s step-end infinite;
-  }
-
-  @keyframes blink {
-    50% {
-      opacity: 0;
-    }
   }
 
   .descriptors {
@@ -128,7 +117,9 @@ import Contributions from './Contributions.astro';
   .tagline {
     font-size: clamp(1.2rem, 3vw, 1.5rem);
     color: var(--text);
-    margin: 0.5rem 0 1.5rem;
+    margin: 0.75rem 0 1.75rem;
+    max-width: 620px;
+    line-height: 1.45;
   }
 
   .bio {
@@ -143,7 +134,8 @@ import Contributions from './Contributions.astro';
   .skills {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0 2rem;
+    margin: 1.75rem 0 2.5rem;
+    max-width: 620px;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
