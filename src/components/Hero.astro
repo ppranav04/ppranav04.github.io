@@ -61,19 +61,29 @@ import Contributions from './Contributions.astro';
 
 <style>
   .hero {
-    padding: 2rem 0 0;
+    padding: 0.25rem 0 0;
   }
 
   .intro {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: start;
-    gap: 4rem;
+    gap: 3rem;
   }
 
-  /* top of the photo lines up with the name: skip the "$ whoami" line (font-size x line-height + margin) */
+  /* top of the photo lines up with the "$ whoami" line */
   .side {
-    margin-top: calc(0.9rem * 1.65 + 0.5rem);
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* the photo takes whatever height is left, so the GitHub card's bottom lines up with the buttons */
+  .side :global(.photo) {
+    width: 290px;
+    aspect-ratio: auto;
+    flex: 1 1 0;
+    min-height: 240px;
   }
 
   .prompt-line {
@@ -88,7 +98,7 @@ import Contributions from './Contributions.astro';
   }
 
   h1 {
-    font-size: clamp(3rem, 9vw, 5.5rem);
+    font-size: clamp(3rem, 9vw, 4.75rem);
     margin: 0;
     color: var(--text);
   }
@@ -97,9 +107,9 @@ import Contributions from './Contributions.astro';
     display: flex;
     gap: 0.3em;
     white-space: nowrap;
-    margin: 0.6rem 0 1.5rem;
+    margin: 0.5rem 0 1rem;
     /* scales with the screen so the phrase stays on one line, even on a 320px phone */
-    font-size: clamp(1.25rem, 5.6vw, 2.1rem);
+    font-size: clamp(1.25rem, 5.6vw, 1.85rem);
     color: var(--blue-slate); /* a touch lighter than --slate so it passes 3:1 contrast */
   }
 
@@ -115,30 +125,36 @@ import Contributions from './Contributions.astro';
   }
 
   .tagline {
-    font-size: clamp(1.2rem, 3vw, 1.5rem);
+    font-size: clamp(1.15rem, 3vw, 1.35rem);
     color: var(--text);
-    margin: 0.75rem 0 1.75rem;
-    max-width: 620px;
+    margin: 0.5rem 0 1.25rem;
+    max-width: none;
     line-height: 1.45;
   }
 
   .bio {
-    max-width: 620px;
+    max-width: none;
     color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.6;
   }
 
   .bio p {
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
   }
 
   .skills {
     list-style: none;
     padding: 0;
-    margin: 1.75rem 0 2.5rem;
-    max-width: 620px;
+    margin: 0.9rem 0 1.25rem;
+    max-width: none;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.4rem;
+  }
+
+  .skills .tag {
+    padding: 0.1rem 0.6rem;
   }
 
   .actions {
@@ -158,6 +174,10 @@ import Contributions from './Contributions.astro';
     }
     .side :global(.photo) {
       order: -1;
+      width: 220px;
+      aspect-ratio: 4 / 5;
+      flex: none;
+      min-height: 0;
     }
     .side :global(.gh) {
       margin-top: 0;

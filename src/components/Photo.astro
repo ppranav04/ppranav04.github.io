@@ -16,7 +16,7 @@ const initials = profile.name
 <figure class="photo">
   {
     hasPhoto ? (
-      <img src={profile.photo} alt={`Photo of ${profile.name}`} width="300" height="375" />
+      <img src={profile.photo} alt={`Photo of ${profile.name}`} width="250" height="313" />
     ) : (
       <div class="placeholder">
         <span class="initials">{initials}</span>
@@ -29,8 +29,9 @@ const initials = profile.name
 <style>
   /* plain: thin steel border, soft corners */
   .photo {
+    position: relative;
     margin: 0;
-    width: 300px;
+    width: 250px;
     aspect-ratio: 4 / 5;
     border: 1px solid var(--border);
     border-radius: 14px;
@@ -38,13 +39,17 @@ const initials = profile.name
   }
 
   /* zoomed in slightly, centred on the face and shoulders */
+  /* absolutely placed so the image never sets the frame's height; the frame decides */
   img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transform: translateX(5%) scale(1.2);
-    transform-origin: 50% 35%;
+    object-position: 50% 12%;
+    transform: translate(5%, -6%) scale(1.2);
+    transform-origin: 50% 10%;
   }
 
   .placeholder {
