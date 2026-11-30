@@ -1,0 +1,72 @@
+---
+// Ink banner between the about section and projects: Musashi on white paper with a quote beside him.
+const quote = 'talent is pursued interest.';
+---
+
+<section class="banner-wrap" aria-label="quote">
+  <div class="container">
+    <figure class="banner">
+      <img src="/musashi.png" alt="Ink drawing of a lone swordsman standing on blank paper" width="5200" height="880" loading="lazy" />
+      <blockquote class="display">{quote}</blockquote>
+    </figure>
+  </div>
+</section>
+
+<style>
+  /* half the usual section gap above and below the banner */
+  .banner-wrap {
+    padding-top: 2.5rem;
+    margin-bottom: -2.5rem;
+  }
+
+  .banner {
+    position: relative;
+    margin: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #d4d7d6; /* soft chrome grey; the drawing is transparent so this shows through */
+    border: 1px solid var(--border);
+  }
+
+  /* vignette: edges fall off into darker grey, centre stays clear */
+  .banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse 75% 120% at 50% 50%, transparent 30%, rgba(15, 20, 24, 0.7) 100%);
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* quote sits in the empty paper to the left of the figure (figure is at ~74% across) */
+  blockquote {
+    position: absolute;
+    top: 50%;
+    left: 8%;
+    right: 40%;
+    transform: translateY(-50%);
+    margin: 0;
+    z-index: 1;
+    font-size: clamp(1.5rem, 3.6vw, 2.3rem);
+    color: #0f1418;
+  }
+
+  /* phones: a taller crop centred on the figure, quote above-left of him */
+  @media (max-width: 640px) {
+    img {
+      aspect-ratio: 2 / 1;
+      object-fit: cover;
+      object-position: 74% 50%;
+    }
+    blockquote {
+      left: 6%;
+      right: 42%;
+      font-size: clamp(1.2rem, 6vw, 1.6rem);
+    }
+  }
+</style>

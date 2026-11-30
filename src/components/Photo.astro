@@ -11,17 +11,12 @@ const initials = profile.name
   .join('')
   .slice(0, 2)
   .toUpperCase();
-const filename = 'photo.jpg';
 ---
 
 <figure class="photo">
-  <div class="titlebar">
-    <span class="title">{filename}</span>
-  </div>
-  <div class="frame">
   {
     hasPhoto ? (
-      <div class="clip"><img src={profile.photo} alt={`Photo of ${profile.name}`} width="300" height="375" /></div>
+      <img src={profile.photo} alt={`Photo of ${profile.name}`} width="300" height="375" />
     ) : (
       <div class="placeholder">
         <span class="initials">{initials}</span>
@@ -29,48 +24,27 @@ const filename = 'photo.jpg';
       </div>
     )
   }
-  </div>
 </figure>
 
 <style>
-  /* editor-style window */
+  /* plain: thin steel border, soft corners */
   .photo {
     margin: 0;
     width: 300px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background: var(--bg-elev);
-    overflow: hidden;
-  }
-
-  .titlebar {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    padding: 0.5rem 0.9rem;
-    border-bottom: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-
-  .frame {
     aspect-ratio: 4 / 5;
-    padding: 8px;
-  }
-
-  .clip {
-    width: 100%;
-    height: 100%;
-    border-radius: 6px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
     overflow: hidden;
   }
 
+  /* zoomed in slightly, centred on the face and shoulders */
   img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transform: translateX(5%) scale(1.2);
+    transform-origin: 50% 35%;
   }
 
   .placeholder {
@@ -82,7 +56,7 @@ const filename = 'photo.jpg';
     justify-content: center;
     gap: 0.5rem;
     border: 1px dashed var(--border);
-    border-radius: 3px;
+    border-radius: 14px;
     font-family: var(--font-mono);
   }
 
