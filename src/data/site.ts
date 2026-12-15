@@ -7,10 +7,16 @@ export const profile = {
   descriptors: ['robotics', 'software', 'engineer'], // [] hides the line
   tagline: 'Building the robots science fiction promised us.',
   bio: [
-    'I understand a problem from first principles before reaching for abstractions. My experience in robotics: motion planning for a SCARA arm, a ROS 2 perception-to-manipulation pipeline on a Jetson, and imitation learning on LeRobot\'s SO-101 arms. What drives me is the fascination of robots operating with the code I write.',
-    "Outside work, I'm obsessed with the humanoid robotics space, I rewatch Interstellar and Pacific Rim far too often, and I believe robots are a big part of humanity's future.",
+    "I'm 22, from Chennai, and I love robotics. I've been learning robot learning architectures, and thanks to my mechatronics degree I'm pretty good with the electrical and mechanical side too. I absolutely love seeing robots move with the code I write.",
+    "Besides robotics, I read classics, go to the gym and love gaming. I'm a big sci-fi fan, my favourites are Interstellar and Pacific Rim.",
   ],
-  skills: ['C++', 'Python', 'ROS 2', 'EKF', 'Motion Planning (A*)', 'OpenCV', 'YOLOv8 + TensorRT', 'PyTorch', 'Imitation Learning (LeRobot / ACT)', 'Reinforcement Learning (PPO)', 'MuJoCo', 'ONNX Runtime', 'NVIDIA Jetson', 'Docker / Linux'],
+  // grouped skills: one row per group in the hero
+  skills: [
+    { group: 'robotics', items: ['ROS 2', 'ros2_control', 'MoveIt 2', 'Nav2', 'Gazebo', 'MuJoCo'] },
+    { group: 'learning', items: ['PyTorch', 'Imitation Learning (ACT)', 'RL (PPO)', 'ONNX Runtime'] },
+    { group: 'perception', items: ['OpenCV', 'YOLOv8 + TensorRT', 'EKF', 'Motion Planning (A*)'] },
+    { group: 'tools', items: ['C++', 'Python', 'NVIDIA Jetson', 'Docker', 'Linux', 'GitHub Actions'] },
+  ],
   photo: '/photo-crop.jpg', // '' shows initials instead
   resumeUrl: '/Pranav_Resume.pdf', // '' hides the resume button
 };

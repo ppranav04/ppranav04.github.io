@@ -14,7 +14,7 @@
   --accent-soft: rgba(var(--accent-rgb), 0.1);
   --glow: rgba(var(--accent-rgb), 0.25);
   --font-display: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
   --max-w: 1040px;
   --nav-bg: rgba(0, 0, 0, 0.8);

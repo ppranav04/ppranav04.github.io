@@ -24,9 +24,16 @@ import Contributions from './Contributions.astro';
           {profile.bio.map((p) => <p>{p}</p>)}
         </div>
 
-        <ul class="skills">
-          {profile.skills.map((s) => <li class="tag">{s}</li>)}
-        </ul>
+        <dl class="skills">
+          {profile.skills.map((g) => (
+            <div class="skill-row">
+              <dt>{g.group}</dt>
+              <dd>
+                {g.items.map((s) => <span class="skill">{s}</span>)}
+              </dd>
+            </div>
+          ))}
+        </dl>
 
         <div class="actions">
           <a class="btn primary" href="#projects">view my work</a>
@@ -143,18 +150,79 @@ import Contributions from './Contributions.astro';
     margin: 0 0 0.75rem;
   }
 
+  /* grouped skills: label column + items, one row per group */
   .skills {
-    list-style: none;
-    padding: 0;
+    display: grid;
+    gap: 0.3rem;
     margin: 0.9rem 0 1.25rem;
-    max-width: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
   }
 
-  .skills .tag {
-    padding: 0.1rem 0.6rem;
+  .skill-row {
+    display: grid;
+    grid-template-columns: 6.2rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .skills dt {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--slate);
+  }
+
+  .skills dt::before {
+    content: '// ';
+    opacity: 0.6;
+  }
+
+  .skills dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  /* thin dot between skills */
+  .skill + .skill::before {
+    content: '·';
+    margin: 0 0.55rem;
+    color: var(--slate);
+  }
+
+  /* phones: label above, skills as small chips (no dots starting wrapped lines) */
+  @media (max-width: 520px) {
+    .skills {
+      gap: 0.7rem;
+    }
+
+    .skill-row {
+      grid-template-columns: 1fr;
+      gap: 0.35rem;
+    }
+
+    .skills dd {
+      gap: 0.35rem;
+    }
+
+    .skill {
+      padding: 0.05rem 0.55rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+
+    .skill + .skill::before {
+      content: none;
+    }
   }
 
   .actions {
