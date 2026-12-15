@@ -10,7 +10,7 @@ export const profile = {
     'I understand a problem from first principles before reaching for abstractions. My experience in robotics: motion planning for a SCARA arm, a ROS 2 perception-to-manipulation pipeline on a Jetson, and imitation learning on LeRobot\'s SO-101 arms. What drives me is the fascination of robots operating with the code I write.',
     "Outside work, I'm obsessed with the humanoid robotics space, I rewatch Interstellar and Pacific Rim far too often, and I believe robots are a big part of humanity's future.",
   ],
-  skills: ['C++', 'Python', 'ROS 2', 'EKF', 'Motion Planning (A*)', 'OpenCV', 'YOLOv8 + TensorRT', 'PyTorch', 'Imitation Learning (LeRobot / ACT)', 'NVIDIA Jetson', 'Docker / Linux'],
+  skills: ['C++', 'Python', 'ROS 2', 'EKF', 'Motion Planning (A*)', 'OpenCV', 'YOLOv8 + TensorRT', 'PyTorch', 'Imitation Learning (LeRobot / ACT)', 'Reinforcement Learning (PPO)', 'MuJoCo', 'ONNX Runtime', 'NVIDIA Jetson', 'Docker / Linux'],
   photo: '/photo-crop.jpg', // '' shows initials instead
   resumeUrl: '/Pranav_Resume.pdf', // '' hides the resume button
 };
@@ -46,6 +46,29 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: 'BT-101: Autonomous Manipulation Platform',
+    description:
+      'Imitation learning on LeRobot\'s SO-101 arms. I developed joystick and leader-follower teleop, and currently I\'m recording demonstrations to train an ACT policy.\nNext: Diffusion Policy and a voice-responsive assistant that moves expressively as it talks.',
+    tech: ['Python', 'PyTorch', 'LeRobot', 'ACT', 'W&B'],
+    repo: 'https://github.com/ppranav04/BT-101',
+    status: ['in progress'],
+    featured: true,
+    media: [
+      {
+        type: 'video',
+        src: '/projects/bt-101/leader-follower.mp4',
+        poster: '/projects/bt-101/leader-follower-poster.jpg',
+        alt: 'Leader-follower teleoperation of the SO-101 arm pair',
+      },
+      {
+        type: 'video',
+        src: '/projects/bt-101/joystick.mp4',
+        poster: '/projects/bt-101/joystick-poster.jpg',
+        alt: 'Joystick teleoperation of the SO-101 arm',
+      },
+    ],
+  },
+  {
     title: 'SO-101 Manipulation Stack',
     description:
       'A ROS 2 stack for LeRobot\'s SO-101 arm, built towards camera-guided pick-and-place.\nI developed a C++ ros2_control driver for the arm\'s servo bus, so the same controllers run on mock hardware, in Gazebo and on the real arm.\nNext: MoveIt 2 with a closed-form IK plugin, hand-eye calibration and RGB pick-and-place.',
@@ -69,25 +92,26 @@ export const projects: Project[] = [
     ],
   },
   {
-    title: 'BT-101: Autonomous Manipulation Platform',
+    title: 'G1 Sim-to-Sim: Humanoid RL Policy Deployment',
     description:
-      'Imitation learning on LeRobot\'s SO-101 arms. I developed joystick and leader-follower teleop, and currently I\'m recording demonstrations to train an ACT policy.\nNext: Diffusion Policy and a voice-responsive assistant that moves expressively as it talks.',
-    tech: ['Python', 'PyTorch', 'LeRobot', 'ACT', 'W&B'],
-    repo: 'https://github.com/ppranav04/BT-101',
-    featured: true,
-    status: ['in progress'],
+      'A Unitree G1 walking policy taken out of its training framework and run in plain MuJoCo + ONNX Runtime from just a policy file and a spec.\nI trained it with PPO on MuJoCo Playground\'s existing G1 joystick task (default rewards), then developed the deployment side: a verified ONNX export, the spec, and a standalone runner stress-tested with action delay and pushes.',
+
+    tech: ['Python', 'MuJoCo', 'ONNX Runtime', 'PPO', 'JAX / Brax', 'MuJoCo Playground'],
+    repo: 'https://github.com/ppranav04/g1-sim2sim',
     media: [
       {
         type: 'video',
-        src: '/projects/bt-101/leader-follower.mp4',
-        poster: '/projects/bt-101/leader-follower-poster.jpg',
-        alt: 'Leader-follower teleoperation of the SO-101 arm pair',
+        src: '/projects/g1-sim2sim/menagerie-runner.mp4',
+        poster: '/projects/g1-sim2sim/menagerie-runner-poster.jpg',
+        alt: 'The MuJoCo Menagerie G1 walking in standalone MuJoCo, driven only by policy.onnx and the spec',
+        label: 'simulation',
       },
       {
         type: 'video',
-        src: '/projects/bt-101/joystick.mp4',
-        poster: '/projects/bt-101/joystick-poster.jpg',
-        alt: 'Joystick teleoperation of the SO-101 arm',
+        src: '/projects/g1-sim2sim/training-rollout.mp4',
+        poster: '/projects/g1-sim2sim/training-rollout-poster.jpg',
+        alt: 'The same policy walking in the MuJoCo Playground training environment',
+        label: 'simulation',
       },
     ],
   },
@@ -98,7 +122,6 @@ export const projects: Project[] = [
     tech: ['ROS 2 Jazzy', 'Nav2', 'Gazebo Harmonic', 'slam_toolbox', 'Python', 'Docker'],
     repo: 'https://github.com/ppranav04/turtlebot3_factory_nav',
     demo: 'https://youtu.be/DCC3VNYN0Us',
-    status: ['completed', 'simulation'],
     media: [
       {
         type: 'video',
@@ -122,7 +145,6 @@ export const projects: Project[] = [
       'A study of state estimation, SLAM, planning and control, implementing each algorithm in Python and C++.\nState estimation: EKF (done), UKF (in progress).',
     tech: ['Python', 'C++17', 'Eigen', 'CMake'],
     repo: 'https://github.com/ppranav04/robotics-algorithms',
-    status: ['in progress'],
     media: [
       {
         type: 'video',
@@ -147,15 +169,14 @@ export const projects: Project[] = [
     description:
       'My bachelor thesis at the Indira Gandhi Centre for Atomic Research.\nI developed a full path planner that builds a visibility graph around known obstacles and searches it with A* for the shortest collision-free path for a SCARA arm, and validated it on a real 1:1 test rig.\nBenchmarked against Dijkstra, it found the same optimal paths in about half the compute time.',
     tech: ['Codesys (ST / CFC / LD)', 'Visibility Graph', 'A*', 'Path Planning'],
-    status: ['completed', 'final-year bachelor thesis'],
-    note: 'Simulation shown; hardware footage available on request.',
+    note: 'Ran on real hardware. The animation only illustrates the method; rig footage can\'t be shared publicly but is available on request.',
     media: [
       {
         type: 'video',
         src: '/projects/scara/planner.mp4',
         poster: '/projects/scara/planner-poster.jpg',
-        alt: 'Simulation of the planner: a visibility graph is built around obstacles in a SCARA workspace, A* finds the shortest collision-free path, and the arm follows it',
-        label: 'simulation',
+        alt: 'Illustration of the planner: a visibility graph is built around obstacles in a SCARA workspace, A* finds the shortest collision-free path, and the arm follows it',
+        label: 'illustration',
       },
       {
         type: 'image',
@@ -169,7 +190,6 @@ export const projects: Project[] = [
     description:
       'A ROS 2 mobile robot with an arm that finds ripe tomatoes with a camera and picks them.',
     tech: ['ROS 2', 'YOLOv8', 'Jetson Orin Nano', 'RealSense D435', 'Arduino'],
-    status: ['completed', 'final-year project I'],
     repo: 'https://github.com/ppranav04/agrirover',
     media: [
       {
@@ -196,7 +216,6 @@ export const projects: Project[] = [
     description:
       'A 3D-printed humanoid hand that copies your finger movements from the muscle signals in your forearm. I developed the signal processing that turns muscle activity into gestures.',
     tech: ['C++', 'Arduino', 'EMG', 'InMoov'],
-    status: ['completed', 'mini project'],
     repo: 'https://github.com/ppranav04/biomimetic_hand',
     media: [
       {
@@ -211,7 +230,6 @@ export const projects: Project[] = [
     description:
       'A 3D map of a room built with an Intel RealSense depth camera and RTAB-Map on ROS 2.',
     tech: ['ROS 2', 'RTAB-Map', 'RealSense D435', 'RViz2'],
-    status: ['completed', 'mini project'],
     repo: 'https://github.com/ppranav04/realsense-d435-room-slam',
     media: [
       {

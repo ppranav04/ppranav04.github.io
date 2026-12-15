@@ -41,7 +41,17 @@ import { projects } from '../data/site';
                 {p.media.map((m, i) => m.label && (
                   <span class="media-label" data-label-for={i} hidden={i > 0}>{m.label}</span>
                 ))}
+                {p.status && p.status.length > 0 && (
+                  <span class="marker">
+                    {p.status.map((s) => <span class:list={['status', { live: s === 'in progress' }]}><span class="pip" aria-hidden="true" />{s}</span>)}
+                  </span>
+                )}
               </div>
+                {p.media.length === 1 && (
+                  <div class="controls">
+                    <span class="spacer" aria-hidden="true" />
+                  </div>
+                )}
                 {p.media.length > 1 && (
                   <div class="controls">
                     <div class="dots">
@@ -56,13 +66,10 @@ import { projects } from '../data/site';
                     </div>
                     <div class="stepper">
                       <button type="button" data-prev aria-label={`Previous ${p.title} media`}>
-                        ‹
+                        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                       </button>
-                      <span class="count" data-count>
-                        1 / {p.media.length}
-                      </span>
                       <button type="button" data-next aria-label={`Next ${p.title} media`}>
-                        ›
+                        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
                       </button>
                     </div>
                   </div>
@@ -71,9 +78,6 @@ import { projects } from '../data/site';
             )}
 
             <div class="body">
-              <span class="marker">
-                {p.status?.map((s) => <span class:list={['status', { live: s === 'in progress' }]}>○ {s}</span>)}
-              </span>
               <h3>{p.title}</h3>
               <p>{p.description}</p>
               {p.note && <p class="note">{p.note}</p>}
@@ -131,7 +135,6 @@ import { projects } from '../data/site';
 
   document.querySelectorAll<HTMLElement>('[data-media]').forEach((box) => {
     const slides = [...box.querySelectorAll<HTMLElement>('.slide')];
-    const count = box.querySelector('[data-count]');
     const labels = [...box.querySelectorAll<HTMLElement>('[data-label-for]')];
     const dots = [...box.querySelectorAll<HTMLElement>('[data-dot]')];
     let i = 0;
@@ -152,7 +155,6 @@ import { projects } from '../data/site';
       next.hidden = false;
       if (next instanceof HTMLVideoElement && !reduce) next.play().catch(() => {});
       labels.forEach((l) => (l.hidden = l.dataset.labelFor !== String(i)));
-      if (count) count.textContent = `${i + 1} / ${slides.length}`;
       dots.forEach((d, k) => d.classList.toggle('active', k === i));
     };
 
@@ -220,6 +222,11 @@ import { projects } from '../data/site';
     color: var(--muted);
   }
 
+  /* blank bar on single-media cards, so their tags line up with the rest */
+  .spacer {
+    height: 1.5rem;
+  }
+
   .dots {
     display: flex;
     gap: 0.4rem;
@@ -253,23 +260,35 @@ import { projects } from '../data/site';
   .stepper {
     display: flex;
     align-items: center;
-    gap: 0.1rem;
+    gap: 0.35rem;
   }
 
+  /* round arrow buttons, same hover as the "view code" pill */
   .stepper button {
+    display: grid;
+    place-items: center;
     width: 1.5rem;
     height: 1.5rem;
-    border: 0;
-    border-radius: 3px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 999px;
     background: transparent;
-    color: var(--text);
-    font-size: 1rem;
-    line-height: 1;
+    color: var(--muted);
     cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s,
+      color 0.15s;
   }
 
   .stepper button:hover {
-    background: rgba(var(--accent-rgb), 0.15);
+    border-color: var(--chrome);
+    background: var(--chrome);
+    color: var(--bg);
+  }
+
+  .stepper button:active svg {
+    transform: scale(0.85);
   }
 
   .media-label {
@@ -289,11 +308,6 @@ import { projects } from '../data/site';
 
   .media-label[hidden] {
     display: none;
-  }
-
-  .count {
-    min-width: 2.6rem;
-    text-align: center;
   }
 
   .body {
@@ -331,8 +345,74 @@ import { projects } from '../data/site';
   }
 
   h3 {
-    margin: 0.6rem 0 0.5rem;
+    margin: 0 0 0.5rem;
     font-size: 1.2rem;
+  }
+
+  /* tags sit in the slider bar, after the dots */
+  /* status badge in the top-right corner of the media */
+  .media .marker {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 2;
+  }
+
+  .media .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.12rem 0.55rem 0.12rem 0.45rem;
+    border: 1px solid rgba(155, 168, 171, 0.3);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+    color: #ccd0cf;
+  }
+
+  .pip {
+    position: relative;
+    width: 0.38rem;
+    height: 0.38rem;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+  }
+
+  .status.live .pip {
+    background: var(--chrome);
+    border-color: var(--chrome);
+  }
+
+  .status.live .pip::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: var(--chrome);
+    animation: pip-pulse 2s ease-out infinite;
+  }
+
+  @keyframes pip-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.6;
+    }
+    70%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status.live .pip::after {
+      animation: none;
+      opacity: 0;
+    }
   }
 
   p {
