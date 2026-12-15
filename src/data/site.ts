@@ -7,7 +7,7 @@ export const profile = {
   descriptors: ['robotics', 'software', 'engineer'], // [] hides the line
   tagline: 'Building the robots science fiction promised us.',
   bio: [
-    "I'm 22, from Chennai, and I love robotics. I've been learning robot learning architectures, and thanks to my mechatronics degree I'm pretty good with the electrical and mechanical side too. I absolutely love seeing robots move with the code I write.",
+    "I'm 22 and I love robot software. I've been working with robot learning models to understand how they work, and thanks to my mechatronics degree I'm pretty good with the electrical and mechanical side too. I absolutely love seeing robots move with the code I write.",
     "Besides robotics, I read classics, go to the gym and love gaming. I'm a big sci-fi fan, my favourites are Interstellar and Pacific Rim.",
   ],
   // grouped skills: one row per group in the hero
