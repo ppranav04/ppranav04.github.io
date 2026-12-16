@@ -5,6 +5,14 @@ import { socials } from '../data/site';
 
 const user = socials.github.split('/').filter(Boolean).pop();
 const months = 4; // rolling window shown in the graph
+
+// Empty squares for the same window, so the card has its final height before the data
+// arrives (otherwise the photo above stretches, then shrinks when the graph loads).
+const today = new Date();
+const start = new Date(today);
+start.setMonth(start.getMonth() - months);
+const span = Math.round((today.getTime() - start.getTime()) / 864e5) + 1;
+const weeks = Math.ceil((start.getDay() + span + (6 - today.getDay())) / 7);
 ---
 
 <div class="gh" data-gh data-user={user} data-window={months}>
@@ -13,7 +21,9 @@ const months = 4; // rolling window shown in the graph
     <a href={socials.github} target="_blank" rel="noopener">@{user} ↗</a>
   </div>
 
-  <div class="cells" data-cells role="img" aria-label={`GitHub contributions over the last ${months} months`}></div>
+  <div class="cells" data-cells role="img" aria-label={`GitHub contributions over the last ${months} months`} style={`--weeks:${weeks}`}>
+    {Array.from({ length: weeks * 7 }, () => <span class="c l0"></span>)}
+  </div>
 
   <div class="legend">
     <span>last {months} months</span>
@@ -97,8 +107,8 @@ const months = 4; // rolling window shown in the graph
       if (lastPush) q('[data-pushed]').textContent = ago(lastPush);
     }
 
+    // Before the data arrives this draws the window with every square empty.
     function draw() {
-      if (!days.length) return;
       const now = new Date();
       const today = iso(now);
       const start = new Date(now);
@@ -120,10 +130,11 @@ const months = 4; // rolling window shown in the graph
         last.count = 1;
         last.level = 1;
       }
-      q('[data-total]').textContent = (total + extra).toLocaleString('en');
+      if (days.length) q('[data-total]').textContent = (total + extra).toLocaleString('en');
       render(shown, q('[data-cells]'));
     }
 
+    draw();
     loadGraph();
     loadRepos();
 
