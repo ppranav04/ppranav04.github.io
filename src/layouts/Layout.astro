@@ -52,5 +52,9 @@ const ogImage = new URL('/og.png', Astro.site);
   </head>
   <body>
     <slot />
+    <script>
+      import { smoothScroll } from '../lib/smooth-scroll';
+      smoothScroll();
+    </script>
   </body>
 </html>

@@ -1,6 +1,8 @@
 ---
 import { profile } from '../data/site';
 
+const city = profile.location.split(',')[0]; // 'Chennai'
+
 const links = [
   { href: '#about', label: 'about' },
   { href: '#projects', label: 'projects' },
@@ -11,8 +13,8 @@ const links = [
 
 <header>
   <nav class="container">
-    <a href="#top" class="logo">
-      <span class="status" aria-hidden="true"></span>~/{profile.name.toLowerCase()}
+    <a href="#top" class="logo" aria-label={`Back to top. Local time in ${city}`}>
+      <span class="status" aria-hidden="true"></span>{city.toLowerCase()} · <time data-clock>--:--</time> IST
     </a>
     <ul>
       {
@@ -44,6 +46,18 @@ const links = [
     meta?.setAttribute('content', light ? '#f4f4f2' : '#000000');
   };
   sync();
+
+  // local time in Chennai, whatever the visitor's time zone (24-hour, updates every minute)
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    const tick = () => (clock.textContent = fmt.format(new Date()));
+    tick();
+    setTimeout(() => {
+      tick();
+      setInterval(tick, 60e3);
+    }, 60e3 - (Date.now() % 60e3)); // line up with the start of each minute
+  }
 
   // hairline under the nav only once the page has scrolled
   const header = document.querySelector('header')!;
@@ -95,6 +109,10 @@ const links = [
 
   .logo:hover {
     text-decoration: none;
+  }
+
+  .logo time {
+    font-variant-numeric: tabular-nums; /* digits don't shift as the time changes */
   }
 
   /* "online" heartbeat */
