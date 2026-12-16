@@ -52,9 +52,8 @@ const weeks = Math.ceil((start.getDay() + span + (6 - today.getDay())) / 7);
   const root = document.querySelector<HTMLElement>('[data-gh]');
   if (root) init(root);
 
-  // Keeps the card live while the page is open. The graph data is cached upstream for
-  // ~30 min, so the repo list (polled every minute) fills the gap: a push today lights up
-  // today's square and updates "pushed" without a reload.
+  // Loads once when the page opens. The graph data is cached upstream for ~30 min, so the
+  // repo list fills the gap: a push today still lights up today's square.
   function init(root: HTMLElement) {
     const q = (s: string) => root.querySelector<HTMLElement>(s)!;
     const user = root.dataset.user!;
@@ -80,23 +79,46 @@ const weeks = Math.ceil((start.getDay() + span + (6 - today.getDay())) / 7);
     }
 
     // Repo count, top two languages (by number of repos) and the latest push time.
-    // Polled every minute; the browser revalidates with an ETag, and GitHub doesn't count
-    // unchanged (304) responses against its rate limit.
+    // The last good result is saved in the browser and shown straight away, so a refresh or a
+    // GitHub rate limit (60 requests an hour per visitor) shows the saved numbers, not dashes.
+    type Stats = { repos: number; top: string[]; lastPush: number };
+    const KEY = 'gh-stats';
+
+    function showStats(st: Stats) {
+      q('[data-repos]').textContent = String(st.repos);
+      if (st.top.length) q('[data-lang]').textContent = st.top.join(' · ');
+      lastPush = st.lastPush;
+      showPushed();
+      draw();
+    }
+
+    function saved(): Stats | null {
+      try {
+        return JSON.parse(localStorage.getItem(KEY) ?? 'null');
+      } catch {
+        return null;
+      }
+    }
+
     async function loadRepos() {
+      const cached = saved();
+      if (cached) showStats(cached);
       try {
         const r = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, { cache: 'no-cache' });
-        if (!r.ok) return report('github stats', false);
+        // a rate limit means GitHub is up but busy for this visitor, so it isn't reported as offline
+        const limited = (r.status === 403 || r.status === 429) && r.headers.get('x-ratelimit-remaining') === '0';
+        if (!r.ok) return report('github stats', limited);
         const repos: { fork: boolean; language: string | null; pushed_at: string }[] = await r.json();
         const own = repos.filter((x) => !x.fork);
         const langs = new Map<string, number>();
         for (const x of own) if (x.language) langs.set(x.language, (langs.get(x.language) || 0) + 1);
-        const top = [...langs].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([l]) => l);
-
-        q('[data-repos]').textContent = String(own.length);
-        if (top.length) q('[data-lang]').textContent = top.join(' · ');
-        lastPush = Math.max(0, ...own.map((x) => Date.parse(x.pushed_at)));
-        showPushed();
-        draw();
+        const st: Stats = {
+          repos: own.length,
+          top: [...langs].sort((a, b) => b[1] - a[1]).slice(0, 2).map(([l]) => l),
+          lastPush: Math.max(0, ...own.map((x) => Date.parse(x.pushed_at))),
+        };
+        localStorage.setItem(KEY, JSON.stringify(st));
+        showStats(st);
         report('github stats', true);
       } catch {
         report('github stats', false);
@@ -138,17 +160,8 @@ const weeks = Math.ceil((start.getDay() + span + (6 - today.getDay())) / 7);
     loadGraph();
     loadRepos();
 
-    // refresh while the tab is visible; catch up straight away when it comes back
-    const live = () => !document.hidden;
-    setInterval(() => live() && loadRepos(), 60e3);
-    setInterval(() => live() && loadGraph(), 10 * 60e3);
-    setInterval(() => live() && showPushed(), 30e3);
-    document.addEventListener('visibilitychange', () => {
-      if (live()) {
-        loadRepos();
-        loadGraph();
-      }
-    });
+    // keep "pushed 5m ago" current while the page is open (no network requests)
+    setInterval(showPushed, 30e3);
   }
 
   // short relative time: "5m ago", "7h ago", "3d ago"
