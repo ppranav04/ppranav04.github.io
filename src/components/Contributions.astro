@@ -37,6 +37,8 @@ const months = 4; // rolling window shown in the graph
 <script>
   type Day = { date: string; count: number; level: number };
 
+  import { report } from '../lib/status';
+
   const root = document.querySelector<HTMLElement>('[data-gh]');
   if (root) init(root);
 
@@ -56,12 +58,15 @@ const months = 4; // rolling window shown in the graph
     async function loadGraph() {
       try {
         const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${user}?y=last`, { cache: 'no-cache' });
-        if (!res.ok) return;
+        if (!res.ok) return report('contribution graph', false);
         const data: { contributions: Day[] } = await res.json();
         days = data.contributions;
         total = days.reduce((n, d) => n + d.count, 0);
         draw();
-      } catch {}
+        report('contribution graph', true);
+      } catch {
+        report('contribution graph', false);
+      }
     }
 
     // Repo count, top two languages (by number of repos) and the latest push time.
@@ -70,7 +75,7 @@ const months = 4; // rolling window shown in the graph
     async function loadRepos() {
       try {
         const r = await fetch(`https://api.github.com/users/${user}/repos?per_page=100&type=owner`, { cache: 'no-cache' });
-        if (!r.ok) return;
+        if (!r.ok) return report('github stats', false);
         const repos: { fork: boolean; language: string | null; pushed_at: string }[] = await r.json();
         const own = repos.filter((x) => !x.fork);
         const langs = new Map<string, number>();
@@ -82,7 +87,10 @@ const months = 4; // rolling window shown in the graph
         lastPush = Math.max(0, ...own.map((x) => Date.parse(x.pushed_at)));
         showPushed();
         draw();
-      } catch {}
+        report('github stats', true);
+      } catch {
+        report('github stats', false);
+      }
     }
 
     function showPushed() {

@@ -32,11 +32,33 @@ const links = [
 
 <footer>
   <div class="container">
-    <p>© {new Date().getFullYear()} {profile.name} · built with Astro, hosted on GitHub Pages · <span class="ok">all systems online</span></p>
+    <p>© {new Date().getFullYear()} {profile.name} · <span class="ok" data-status>all systems online</span><span class="views" hidden></span></p>
   </div>
 </footer>
 
 <script>
+  import { report } from '../lib/status';
+
+  // View counter (Abacus, a free counter API: no cookies, no account).
+  // Only real visits to the live site count, once per browser session; localhost just reads the number.
+  const COUNTER = 'https://abacus.jasoncameron.dev';
+  const KEY = 'ppranav04-github-io/views';
+  const views = document.querySelector<HTMLElement>('.views');
+  if (views) {
+    const live = location.hostname === 'ppranav04.github.io';
+    const counted = sessionStorage.getItem('counted') === '1';
+    const path = live && !counted ? 'hit' : 'get';
+    fetch(`${COUNTER}/${path}/${KEY}`)
+      .then((r) => (r.ok ? r.json() : r.status === 404 ? { value: 0 } : Promise.reject())) // 404: no visits yet
+      .then(({ value }: { value: number }) => {
+        if (path === 'hit') sessionStorage.setItem('counted', '1');
+        views.textContent = ` · ${value.toLocaleString('en-US')} ${value === 1 ? 'view' : 'views'}`;
+        views.hidden = false;
+        report('view counter', true);
+      })
+      .catch(() => report('view counter', false)); // the count stays hidden
+  }
+
   // Fallback for visitors without a mail app: copy the address instead
   document.querySelectorAll<HTMLButtonElement>('.copy').forEach((btn) => {
     btn.addEventListener('click', async () => {
@@ -124,5 +146,13 @@ const links = [
 
   .ok {
     color: var(--muted);
+  }
+
+  .ok.down {
+    color: #c9a26b;
+  }
+
+  .views {
+    color: var(--slate);
   }
 </style>
