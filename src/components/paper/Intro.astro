@@ -1,0 +1,125 @@
+---
+import { profile, socials } from '../../data/site';
+import Contributions from '../Contributions.astro';
+// extras: the fuller version at /minimal (GitHub card)
+const { extras = false } = Astro.props;
+---
+
+<section class="intro" aria-label="About">
+  <div>
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role}</p>
+    <p class="location">{profile.location}</p>
+    <p class="tagline">{profile.tagline}</p>
+  </div>
+  <img src={profile.photo} alt={`Photo of ${profile.name}`} width="600" height="750" />
+</section>
+
+<div class:list={['about', { split: extras }]}>
+<div class="bio">
+  {profile.bio.map((p) => <p>{p}</p>)}
+  <p class="links">
+    <a href={profile.resumeUrl} target="_blank" rel="noopener">Resume</a>
+    <a href={socials.github} target="_blank" rel="noopener">GitHub</a>
+    <a href={socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+  </p>
+</div>
+{extras && <Contributions />}
+</div>
+
+<style>
+  .intro {
+    display: grid;
+    grid-template-columns: 1fr 11rem;
+    align-items: end;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+
+  .role {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .location {
+    margin: 0.15rem 0 0;
+    color: var(--muted);
+  }
+
+  .tagline {
+    max-width: 22rem;
+    margin: 1.25rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  .about {
+    display: grid;
+
+    align-items: start;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .about.split {
+    grid-template-columns: 1fr 18rem;
+  }
+
+  .about :global(.gh) {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 6px;
+  }
+
+  .bio p {
+    margin: 0 0 1rem;
+  }
+
+  .bio .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 1.5rem 0 0;
+    font-weight: 500;
+  }
+
+  @media (max-width: 720px) {
+    .about.split {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .intro {
+      grid-template-columns: 1fr 6.5rem;
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .tagline {
+      font-size: 1.25rem;
+    }
+  }
+</style>

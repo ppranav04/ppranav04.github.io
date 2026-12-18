@@ -1,0 +1,93 @@
+---
+import { experience, education, profile } from '../../data/site';
+
+const groups = [
+  { id: 'experience', label: 'Experience', entries: experience },
+  { id: 'education', label: 'Education', entries: education },
+];
+---
+
+{groups.map((g) => (
+  <section id={g.id}>
+    <h2>{g.label}</h2>
+    <ol class="rows">
+      {g.entries.map((e) => (
+        <li>
+          <span class="period">{e.period.replace('—', '–')}</span>
+          <div>
+            <h3>{e.title}</h3>
+            <div class="org">{e.org}</div>
+            {e.points.map((pt) => <p>{pt}</p>)}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+))}
+
+<section id="skills">
+  <h2>Skills</h2>
+  <dl>
+    {profile.skills.map((s) => (
+      <div>
+        <dt>{s.group}</dt>
+        <dd>{s.items.join(', ')}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+
+<style>
+  li,
+  dl div {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .period {
+    padding-top: 0.2rem;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .org {
+    font-size: 0.9375rem;
+  }
+
+  p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  dl {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.9375rem;
+  }
+
+  dt {
+    font-weight: 600;
+  }
+
+  dt::first-letter {
+    text-transform: uppercase;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    li,
+    dl div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,160 @@
+/* Light editorial look: alabaster page, navy ink, centred column, hairline-ruled rows.
+   Serif for names and headings, Plex Sans for reading, mono only for small details. */
+:root {
+  --bg: #f4f5f4;
+  --panel: #eaedee;
+  --ink: #0f1418;
+  --muted: #4a5c6a;
+  --line: #cfd5d8;
+  --steel: #3d5a73;
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* names used by the GitHub card and the banner */
+  --text: var(--ink);
+  --chrome: var(--ink);
+  --border: var(--line);
+  --bg-elev: var(--panel);
+  --slate: var(--muted);
+  --accent-rgb: 61, 90, 115;
+  color-scheme: light;
+}
+
+/* dark mode: black page, steel panels, alabaster text */
+:root[data-theme='dark'] {
+  --bg: #000;
+  --panel: #0f1418;
+  --ink: #e5e4e2;
+  --muted: #9ba8ab;
+  --line: #1f2a33;
+  --steel: #a9c0d2;
+  --accent-rgb: 155, 168, 171;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--bg);
+  scroll-padding-top: 2rem;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1.5rem;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.column {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+
+a {
+  color: var(--steel);
+  text-decoration-color: var(--line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid var(--steel);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--steel);
+  color: var(--bg);
+}
+
+h2 {
+  margin: 4.5rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.875rem;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Musashi banner: serif quote, and the same breathing room as the sections around it */
+main .banner-wrap.banner-wrap {
+  margin: 4.5rem 0 0;
+  padding: 0;
+}
+
+main .banner-wrap .banner {
+  border-radius: 6px;
+}
+
+main .banner-wrap .banner blockquote {
+  font-family: var(--font-serif);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.btn {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  color: var(--ink);
+  font: 500 0.875rem/1.5 var(--font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.btn:hover {
+  border-color: var(--steel);
+}
+
+/* rows separated by hairlines, used by projects and experience */
+.rows {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--line);
+  list-style: none;
+}
+
+.rows > li {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 1.25rem;
+  }
+  h2 {
+    margin-top: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

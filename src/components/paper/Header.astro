@@ -1,0 +1,123 @@
+---
+import { profile } from '../../data/site';
+
+const city = profile.location.split(',')[0];
+const onProjects = /^\/projects\/?$/.test(Astro.url.pathname);
+const links = [
+  onProjects ? { href: '/', label: 'Home' } : { href: '/projects', label: 'Projects' },
+  { href: onProjects ? '/#experience' : '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+];
+---
+
+<header>
+  <span class="clock">{city} <time data-clock>--:--</time> IST</span>
+  <nav aria-label="Main">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <button class="theme" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode">
+      <svg class="moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" /></svg>
+      <svg class="sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></svg>
+    </button>
+  </nav>
+</header>
+
+<script>
+  // local time in Chennai, whatever the visitor's time zone
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+  const tick = () => (clock.textContent = fmt.format(new Date()));
+  tick();
+  setTimeout(() => {
+    tick();
+    setInterval(tick, 60e3);
+  }, 60e3 - (Date.now() % 60e3));
+
+  const root = document.documentElement;
+  const btn = document.querySelector<HTMLButtonElement>('.theme')!;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  const isDark = () => root.dataset.theme === 'dark';
+  const sync = () => {
+    btn.setAttribute('aria-checked', String(isDark()));
+    meta?.setAttribute('content', isDark() ? '#000000' : '#f4f5f4');
+  };
+  sync();
+  new MutationObserver(sync).observe(root, { attributeFilter: ['data-theme'] }); // the clock can change it too
+  btn.addEventListener('click', () => {
+    if (isDark()) delete root.dataset.theme;
+    else root.dataset.theme = 'dark';
+    try {
+      const theme = isDark() ? 'dark' : 'light';
+      if (root.dataset.themeMode === 'time') {
+        // the choice lasts until the next 6:00 or 18:00, then the clock takes over again
+        const until = new Date();
+        const hour = until.getHours();
+        until.setHours(hour < 6 ? 6 : hour < 18 ? 18 : 30, 0, 0, 0);
+        localStorage.setItem('theme-override', JSON.stringify({ theme, until: until.getTime() }));
+      } else {
+        localStorage.setItem('theme', theme);
+      }
+    } catch {}
+  });
+</script>
+
+<style>
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.9375rem;
+  }
+
+  .clock {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  nav a {
+    color: var(--ink);
+    text-decoration-color: transparent;
+  }
+
+  .theme {
+    display: grid;
+    place-items: center;
+    margin: -0.5rem;
+    padding: 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+  }
+
+  .theme:hover {
+    color: var(--ink);
+  }
+
+  /* the icon shows what a click switches to */
+  .theme[aria-checked='false'] .sun,
+  .theme[aria-checked='true'] .moon {
+    display: none;
+  }
+
+  @media (max-width: 480px) {
+    header {
+      flex-wrap: wrap;
+    }
+    nav {
+      gap: 1.1rem;
+      margin-left: auto;
+    }
+    .clock {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+import { profile, socials } from '../../data/site';
+---
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>
+    Email me at <a href={`mailto:${socials.email}`}>{socials.email}</a>, or find me on{' '}
+    <a href={socials.github} target="_blank" rel="noopener">GitHub</a> and{' '}
+    <a href={socials.linkedin} target="_blank" rel="noopener">LinkedIn</a>.
+  </p>
+  <button class="btn copy" type="button" data-email={socials.email} aria-live="polite">Copy email</button>
+</section>
+
+<footer>
+  <span>© {new Date().getFullYear()} {profile.name}</span>
+  <span class="views" hidden></span>
+</footer>
+
+<script>
+  // copy the address, for visitors without a mail app
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(copy.dataset.email!);
+      copy.textContent = 'Copied ✓';
+    } catch {
+      copy.textContent = copy.dataset.email!; // clipboard blocked: show it to select by hand
+    }
+    setTimeout(() => (copy.textContent = 'Copy email'), 2000);
+  });
+
+  // View counter: only the live site counts visits, once per session; localhost just reads the number
+  const views = document.querySelector<HTMLElement>('.views')!;
+  const live = location.hostname === 'ppranav04.github.io';
+  const path = live && sessionStorage.getItem('counted') !== '1' ? 'hit' : 'get';
+  fetch(`https://abacus.jasoncameron.dev/${path}/ppranav04-github-io/views`)
+    .then((r) => (r.ok ? r.json() : Promise.reject()))
+    .then(({ value }: { value: number }) => {
+      if (path === 'hit') sessionStorage.setItem('counted', '1');
+      views.textContent = `${value.toLocaleString('en-US')} ${value === 1 ? 'view' : 'views'}`;
+      views.hidden = false;
+    })
+    .catch(() => {}); // the count stays hidden
+</script>
+
+<style>
+  p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .copy {
+    margin-top: 1rem;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 4.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+</style>

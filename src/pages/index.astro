@@ -1,21 +1,22 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
+import Layout from '../layouts/PaperLayout.astro';
+import Header from '../components/paper/Header.astro';
+import Intro from '../components/paper/Intro.astro';
 import Banner from '../components/Banner.astro';
-import Projects from '../components/Projects.astro';
-import Experience from '../components/Experience.astro';
-import Contact from '../components/Contact.astro';
+import Projects from '../components/paper/Projects.astro';
+import Experience from '../components/paper/Experience.astro';
+import Footer from '../components/paper/Footer.astro';
 ---
 
-<Layout>
-  <div id="top"></div>
-  <Nav />
-  <main>
-    <Hero />
-    <Banner />
-    <Projects />
-    <Experience />
-    <Contact />
-  </main>
+<Layout theme="time">
+  <div class="column">
+    <Header />
+    <main>
+      <Intro />
+      <Banner />
+      <Projects />
+      <Experience />
+    </main>
+    <Footer />
+  </div>
 </Layout>
