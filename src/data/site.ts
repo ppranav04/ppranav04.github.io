@@ -25,6 +25,7 @@ export const socials = {
   email: 'pranavrobotics.eng@gmail.com',
   github: 'https://github.com/ppranav04',
   linkedin: 'https://www.linkedin.com/in/ppranav04',
+  x: 'https://x.com/ppranav02',
 };
 
 // Media files live in public/projects/<project>/; the first item is shown first.
