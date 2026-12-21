@@ -34,7 +34,7 @@ const links = [
 <script>
   // local time in Chennai, whatever the visitor's time zone
   const clock = document.querySelector<HTMLTimeElement>('[data-clock]')!;
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
   const tick = () => (clock.textContent = fmt.format(new Date()));
   tick();
   setTimeout(() => {
