@@ -1,0 +1,95 @@
+---
+import { render } from 'astro:content';
+import WritingLayout from '../../layouts/WritingLayout.astro';
+import Cover from '../../components/Cover.astro';
+import { getBooks, hasReview, fmtDate } from '../../lib/writing';
+import { profile } from '../../data/site';
+
+export async function getStaticPaths() {
+  const books = (await getBooks()).filter(hasReview);
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+const b = book.data;
+---
+
+<WritingLayout title={`${b.title} - ${profile.name}`} description={`${profile.name} on ${b.title} by ${b.author}.`} tab="books" back>
+  <article>
+    <div class="top">
+      <Cover title={b.title} author={b.author} color={b.color} image={b.cover} size="lg" />
+      <div>
+        {b.read && <p class="meta">Read {fmtDate(b.read)}</p>}
+        <h1>{b.title}</h1>
+        <p class="author">{b.author}</p>
+        {b.rating && (
+          <p class="rating" aria-label={`${b.rating} out of 5`}>
+            {'●'.repeat(b.rating)}<span class="off">{'●'.repeat(5 - b.rating)}</span>
+          </p>
+        )}
+      </div>
+    </div>
+    {b.quote && <blockquote class="fav">“{b.quote}”</blockquote>}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</WritingLayout>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    align-items: end;
+    gap: 2rem;
+    margin: 2rem 0;
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  h1 {
+    margin: 0.4rem 0 0.2rem;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 5vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .author {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .rating {
+    margin: 0.6rem 0 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+  }
+
+  .rating .off {
+    color: var(--line);
+  }
+
+  .fav {
+    margin: 0 0 2rem;
+    padding-left: 1.2rem;
+    border-left: 2px solid var(--steel);
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-style: italic;
+  }
+
+  @media (max-width: 560px) {
+    .top {
+      grid-template-columns: 110px 1fr;
+      gap: 1.2rem;
+    }
+  }
+</style>

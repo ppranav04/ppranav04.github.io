@@ -1,0 +1,107 @@
+---
+// Shell for /blog and /books pages: the paper header and footer, a "Writing" title with
+// Blog / Books tabs on the list pages, or a back link on a single post or book.
+import Layout from './PaperLayout.astro';
+import Header from '../components/paper/Header.astro';
+import Footer from '../components/paper/Footer.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  tab: 'blog' | 'books';
+  back?: boolean;
+}
+
+const { title, description, tab, back = false } = Astro.props;
+const tabs = [
+  { href: '/blog', label: 'Blog', id: 'blog' },
+  { href: '/books', label: 'Books', id: 'books' },
+];
+---
+
+<Layout theme="time" title={title} description={description}>
+  <div class="column">
+    <Header />
+    <main>
+      {
+        back ? (
+          <a class="back" href={`/${tab}`}>← {tab === 'blog' ? 'Blog' : 'Books'}</a>
+        ) : (
+          <div class="head">
+            <h1>Writing</h1>
+            <nav class="tabs" aria-label="Writing">
+              {tabs.map((t) => (
+                <a href={t.href} aria-current={t.id === tab ? 'page' : undefined}>{t.label}</a>
+              ))}
+            </nav>
+          </div>
+        )
+      }
+      <slot />
+    </main>
+    <Footer />
+  </div>
+</Layout>
+
+<style>
+  main {
+    min-height: 60vh;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 4.5rem 0 1.5rem;
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.875rem;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  .tabs a {
+    color: var(--muted);
+    text-decoration-color: transparent;
+  }
+
+  .tabs a:hover {
+    color: var(--ink);
+  }
+
+  .tabs a[aria-current='page'] {
+    color: var(--ink);
+    text-decoration-color: currentColor;
+  }
+
+  .back {
+    display: inline-block;
+    margin-top: 4.5rem;
+    color: var(--muted);
+    font-size: 0.9375rem;
+    text-decoration-color: transparent;
+  }
+
+  .back:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 640px) {
+    .head,
+    .back {
+      margin-top: 3.5rem;
+    }
+  }
+</style>

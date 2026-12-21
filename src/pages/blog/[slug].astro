@@ -1,0 +1,54 @@
+---
+import { render } from 'astro:content';
+import WritingLayout from '../../layouts/WritingLayout.astro';
+import { getPosts, readingTime, fmtDate } from '../../lib/writing';
+import { profile } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const p = post.data;
+---
+
+<WritingLayout title={`${p.title} - ${profile.name}`} description={p.description} tab="blog" back>
+  <article>
+    <p class="meta">
+      <time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time> · {readingTime(post.body)} min read
+    </p>
+    <h1>{p.title}</h1>
+    {p.tags.length > 0 && <p class="meta tags">{p.tags.join(' · ')}</p>}
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</WritingLayout>
+
+<style>
+  article {
+    margin-top: 2rem;
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  h1 {
+    margin: 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 5vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .tags {
+    margin-bottom: 2.5rem;
+  }
+</style>

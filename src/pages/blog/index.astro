@@ -1,0 +1,82 @@
+---
+import WritingLayout from '../../layouts/WritingLayout.astro';
+import { getPosts, readingTime, fmtDate } from '../../lib/writing';
+import { profile } from '../../data/site';
+
+const posts = await getPosts();
+---
+
+<WritingLayout title={`Blog - ${profile.name}`} description="Write-ups on robot software and robot learning." tab="blog">
+  {posts.length === 0 ? (
+    <p class="empty">No posts yet.</p>
+  ) : (
+    <ol class="rows">
+      {posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}`} class="post">
+            <p class="meta">
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time> · {readingTime(p.body)} min read
+              {p.data.sample && <span class="sample">sample</span>}
+            </p>
+            <h3>{p.data.title}</h3>
+            <p class="desc">{p.data.description}</p>
+            {p.data.tags.length > 0 && <p class="tags">{p.data.tags.join(' · ')}</p>}
+          </a>
+        </li>
+      ))}
+    </ol>
+  )}
+</WritingLayout>
+
+<style>
+  .post {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post h3 {
+    font-family: var(--font-serif);
+    font-size: 1.375rem;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    transition: color 0.15s;
+  }
+
+  .post:hover h3 {
+    color: var(--steel);
+  }
+
+  .meta,
+  .tags {
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+
+  .meta {
+    margin-bottom: 0.4rem;
+  }
+
+  .desc {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+  }
+
+  .tags {
+    margin-top: 0.6rem;
+  }
+
+  .sample {
+    margin-left: 0.6rem;
+    padding: 0 0.45rem;
+    border: 1px dashed var(--muted);
+    border-radius: 999px;
+  }
+
+  .empty {
+    color: var(--muted);
+  }
+</style>
