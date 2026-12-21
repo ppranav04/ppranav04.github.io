@@ -4,5 +4,5 @@ author: 'George Orwell'
 cover: './covers/nineteen-eighty-four.jpg'
 rating: 4
 goodreads: 'https://www.goodreads.com/book/show/61439040-1984'
-color: '#3a1a1a'
+color: '#d1293a'
 ---

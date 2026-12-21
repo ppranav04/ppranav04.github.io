@@ -8,7 +8,7 @@ const posts = await getPosts();
 
 <WritingLayout title={`Blog - ${profile.name}`} description="Write-ups on robot software and robot learning." tab="blog">
   {posts.length === 0 ? (
-    <p class="empty">No posts yet.</p>
+    <p class="empty">Coming soon.</p>
   ) : (
     <ol class="rows">
       {posts.map((p) => (
