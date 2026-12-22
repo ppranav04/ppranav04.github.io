@@ -33,8 +33,19 @@ import { profile, socials } from '../../data/site';
 
   // View counter: only the live site counts visits, once per session; localhost just reads the number
   const views = document.querySelector<HTMLElement>('.views')!;
+  // Owner's own visits: open the site once with ?me and this browser stops counting (?me=off undoes it).
+  const params = new URLSearchParams(location.search);
+  if (params.has('me')) {
+    if (params.get('me') === 'off') localStorage.removeItem('not-counted');
+    else localStorage.setItem('not-counted', '1');
+    params.delete('me');
+    const query = params.toString();
+    history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+  }
+  const me = localStorage.getItem('not-counted') === '1';
   const live = location.hostname === 'ppranav04.github.io';
-  const path = live && sessionStorage.getItem('counted') !== '1' ? 'hit' : 'get';
+  const path = live && sessionStorage.getItem('counted') !== '1' && !me ? 'hit' : 'get';
+  if (me) views.title = "Your visits aren't counted in this browser";
   fetch(`https://abacus.jasoncameron.dev/${path}/ppranav04-github-io/views`)
     .then((r) => (r.ok ? r.json() : Promise.reject()))
     .then(({ value }: { value: number }) => {
