@@ -263,6 +263,12 @@ export type Entry = {
 
 export const experience: Entry[] = [
   {
+    title: 'Robot Learning Infrastructure Intern',
+    org: 'Vanar Robots, Mumbai (remote)',
+    period: 'Dec 2026 — Present',
+    points: ['Working on robot learning for humanoid manipulation.'],
+  },
+  {
     title: 'Bachelor Thesis Intern',
     org: 'Indira Gandhi Centre for Atomic Research (IGCAR), Kalpakkam',
     period: 'Jan 2026 — Apr 2026',
