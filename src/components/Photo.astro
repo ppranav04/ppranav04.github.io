@@ -38,7 +38,7 @@ const initials = profile.name
     overflow: hidden;
   }
 
-  /* zoomed in slightly, centred on the face and shoulders */
+  /* the file itself is already cropped to the face and shoulders */
   /* absolutely placed so the image never sets the frame's height; the frame decides */
   img {
     position: absolute;
@@ -47,9 +47,7 @@ const initials = profile.name
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 12%;
-    transform: translate(5%, -6%) scale(1.2);
-    transform-origin: 50% 10%;
+    object-position: 50% 50%;
   }
 
   .placeholder {

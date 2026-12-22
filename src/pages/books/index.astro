@@ -1,0 +1,168 @@
+---
+import Writing from '../../layouts/Writing.astro';
+import Cover from '../../components/Cover.astro';
+import { getBooks, hasReview } from '../../lib/writing';
+
+const books = await getBooks();
+// books still being read sit in their own row above the finished ones
+const groups = [
+  { label: '// currently reading', items: books.filter((b) => b.data.reading) },
+  { label: '// read', items: books.filter((b) => !b.data.reading) },
+].filter((g) => g.items.length > 0);
+---
+
+<Writing title="Bookshelf - Pranav" description="Books Pranav has read." tab="books">
+  {books.length === 0 && <p class="empty">No books yet.</p>}
+  {groups.map((g) => (
+    <div class="group">
+      <h2 class="group-title">{g.label}</h2>
+      <ul class="shelf">
+        {
+          g.items.map((b) => {
+            // a click goes to the book's Goodreads page, else to its review here, else nowhere
+            const href = b.data.goodreads ?? (hasReview(b) ? `/books/${b.id}` : undefined);
+            const Tag = href ? 'a' : 'div';
+            const external = Boolean(b.data.goodreads);
+            return (
+              <li>
+                <Tag
+                  href={href}
+                  class="book"
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener' : undefined}
+                  aria-label={external ? `${b.data.title} by ${b.data.author}${b.data.rating ? `, rated ${b.data.rating} out of 5` : ''}, on Goodreads (opens in a new tab)` : undefined}
+                >
+                  <Cover title={b.data.title} author={b.data.author} color={b.data.color} image={b.data.cover} />
+                  <div class="info">
+                    <h2>{b.data.title}</h2>
+                    <p>{b.data.author}</p>
+                    {b.data.rating && (
+                      <span class="rating" role="img" aria-label={`Rated ${b.data.rating} out of 5`}>
+                        {/* faint dots underneath, filled dots on top clipped to the score, so 4.8 shows as 4.8 */}
+                        <span class="dots" style={`--fill:${(b.data.rating / 5) * 100}%`}>
+                          <span class="off">●●●●●</span>
+                          <span class="on" aria-hidden="true">●●●●●</span>
+                        </span>
+                        <span class="num">{b.data.rating}</span>
+                      </span>
+                    )}
+                    {b.data.sample && <span class="sample">sample</span>}
+                  </div>
+                </Tag>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  ))}
+</Writing>
+
+<style>
+  .group + .group {
+    margin-top: 3rem;
+  }
+
+  .group-title {
+    margin: 0 0 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--slate);
+  }
+
+  .shelf {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .book {
+    display: block;
+    color: inherit;
+  }
+
+  .book:hover {
+    text-decoration: none;
+  }
+
+  .book :global(.cover) {
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+
+  .book:hover :global(.cover) {
+    transform: translateY(-4px) rotate(-1deg);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .info {
+    margin-top: 0.8rem;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0.2rem 0 0.35rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .dots {
+    position: relative;
+    font-size: 0.65rem;
+    line-height: 1;
+  }
+
+  /* letter-spacing leaves a gap after the last dot too; the negative margin takes it back so the fill lines up */
+  .dots span {
+    display: block;
+    margin-right: -0.15em;
+    letter-spacing: 0.15em;
+    white-space: nowrap;
+  }
+
+  .off {
+    color: var(--border);
+  }
+
+  .on {
+    position: absolute;
+    inset: 0;
+    color: var(--chrome);
+    clip-path: inset(0 calc(100% - var(--fill)) 0 0);
+  }
+
+  .num {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+  }
+
+  .sample {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0 0.45rem;
+    border: 1px dashed var(--slate);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+  }
+
+  .empty {
+    color: var(--muted);
+  }
+</style>

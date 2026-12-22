@@ -1,0 +1,108 @@
+---
+import Writing from '../../layouts/Writing.astro';
+import { getPosts, readingTime, fmtDate } from '../../lib/writing';
+
+const posts = await getPosts();
+---
+
+<Writing title="Blog - Pranav" description="Write-ups on robot software and robot learning." tab="blog">
+  {posts.length === 0 && <p class="empty">Coming soon.</p>}
+  <ol class="posts">
+    {
+      posts.map((p) => (
+        <li>
+          <a href={`/blog/${p.id}`} class="post">
+            <div class="meta">
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+              <span>· {readingTime(p.body)} min read</span>
+              {p.data.sample && <span class="sample">sample</span>}
+            </div>
+            <h2>{p.data.title}</h2>
+            <p>{p.data.description}</p>
+            {p.data.tags.length > 0 && (
+              <ul class="tags">
+                {p.data.tags.map((t) => (
+                  <li>#{t}</li>
+                ))}
+              </ul>
+            )}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</Writing>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .post {
+    display: block;
+    padding: 1.3rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-elev);
+    color: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .post:hover {
+    border-color: var(--slate);
+    text-decoration: none;
+  }
+
+  .post:hover h2 {
+    color: var(--chrome);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .sample {
+    margin-left: auto;
+    padding: 0.05rem 0.5rem;
+    border: 1px dashed var(--slate);
+    border-radius: 999px;
+  }
+
+  h2 {
+    margin: 0.5rem 0 0.4rem;
+    font-size: 1.25rem;
+    transition: color 0.15s;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    margin: 0.8rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--slate);
+  }
+
+  .empty {
+    color: var(--muted);
+  }
+</style>

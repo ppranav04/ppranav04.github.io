@@ -1,0 +1,106 @@
+---
+// Shell for /blog and /books pages: site nav, an "archive" heading with tabs, and the page content.
+import Layout from './Layout.astro';
+import Nav from '../components/Nav.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  tab?: 'blog' | 'books';
+  tabs?: boolean; // list pages show the tabs; single posts show a back link instead
+}
+
+const { title, description, tab = 'blog', tabs = true } = Astro.props;
+---
+
+<Layout title={title} description={description}>
+  <div id="top"></div>
+  <Nav />
+  <main class="writing">
+    <div class="container narrow">
+      {
+        tabs ? (
+          <header class="head">
+            <h1 class="section-title">archive</h1>
+            <nav class="tabs" aria-label="Archive sections">
+              <a href="/blog" class:list={{ on: tab === 'blog' }} aria-current={tab === 'blog' ? 'page' : undefined}>
+                blog
+              </a>
+              <a href="/books" class:list={{ on: tab === 'books' }} aria-current={tab === 'books' ? 'page' : undefined}>
+                bookshelf
+              </a>
+            </nav>
+          </header>
+        ) : (
+          <a class="back" href={tab === 'books' ? '/books' : '/blog'}>
+            ← {tab === 'books' ? 'bookshelf' : 'blog'}
+          </a>
+        )
+      }
+      <slot />
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .writing {
+    padding: 2rem 0 5rem;
+    min-height: 80vh;
+  }
+
+  .narrow {
+    max-width: 760px;
+  }
+
+  .head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .head :global(.section-title) {
+    margin: 0;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .tabs a {
+    padding: 0.3rem 0.9rem;
+    border-radius: 999px;
+    color: var(--muted);
+    text-decoration: none;
+  }
+
+  .tabs a:hover {
+    color: var(--text);
+  }
+
+  .tabs a.on {
+    background: var(--chrome);
+    color: var(--bg);
+  }
+
+  .back {
+    display: inline-block;
+    margin-bottom: 2rem;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .back:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+</style>

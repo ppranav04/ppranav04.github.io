@@ -1,19 +1,24 @@
 ---
 import { profile } from '../data/site';
 
+import { writingHref } from '../lib/writing';
+
 const city = profile.location.split(',')[0]; // 'Chennai'
 
+// '/#…' so the links also work from the blog and bookshelf pages
+const writing = await writingHref(); // the blog once it has posts, else the bookshelf
 const links = [
-  { href: '#about', label: 'about' },
-  { href: '#projects', label: 'projects' },
-  { href: '#experience', label: 'experience' },
-  { href: '#contact', label: 'contact' },
+  { href: '/#about', label: 'about' },
+  { href: '/#projects', label: 'projects' },
+  { href: '/#experience', label: 'experience' },
+  ...(writing ? [{ href: writing, label: 'archive' }] : []),
+  { href: '/#contact', label: 'contact' },
 ];
 ---
 
 <header>
   <nav class="container">
-    <a href="#top" class="logo" aria-label={`Back to top. Local time in ${city}`}>
+    <a href="/#top" class="logo" aria-label={`Back to top. Local time in ${city}`}>
       <span class="status" aria-hidden="true"></span>{city.toLowerCase()} · <time data-clock>--:--</time> IST
     </a>
     <ul>
@@ -47,10 +52,10 @@ const links = [
   };
   sync();
 
-  // local time in Chennai, whatever the visitor's time zone (24-hour, updates every minute)
+  // local time in Chennai, whatever the visitor's time zone (12-hour, updates every minute)
   const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
   if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    const fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
     const tick = () => (clock.textContent = fmt.format(new Date()));
     tick();
     setTimeout(() => {
