@@ -41,13 +41,24 @@ const links = [
 
   // View counter (Abacus, a free counter API: no cookies, no account).
   // Only real visits to the live site count, once per browser session; localhost just reads the number.
+  // Owner's own visits: open the site once with ?me and this browser stops counting (?me=off undoes it).
   const COUNTER = 'https://abacus.jasoncameron.dev';
   const KEY = 'ppranav04-github-io/views';
   const views = document.querySelector<HTMLElement>('.views');
   if (views) {
+    const params = new URLSearchParams(location.search);
+    if (params.has('me')) {
+      if (params.get('me') === 'off') localStorage.removeItem('not-counted');
+      else localStorage.setItem('not-counted', '1');
+      params.delete('me');
+      const query = params.toString();
+      history.replaceState(null, '', location.pathname + (query ? `?${query}` : '') + location.hash);
+    }
+    const me = localStorage.getItem('not-counted') === '1';
     const live = location.hostname === 'ppranav04.github.io';
     const counted = sessionStorage.getItem('counted') === '1';
-    const path = live && !counted ? 'hit' : 'get';
+    const path = live && !counted && !me ? 'hit' : 'get';
+    if (me) views.title = "Your visits aren't counted in this browser";
     fetch(`${COUNTER}/${path}/${KEY}`)
       .then((r) => (r.ok ? r.json() : r.status === 404 ? { value: 0 } : Promise.reject())) // 404: no visits yet
       .then(({ value }: { value: number }) => {
