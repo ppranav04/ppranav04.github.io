@@ -107,10 +107,14 @@ main .banner-wrap .banner {
   border-radius: 6px;
 }
 
+/* the quote stays on one line, sized so it ends before the figure (~74% across) */
 main .banner-wrap .banner blockquote {
+  right: auto;
   font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3.6vw, 2rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .btn {

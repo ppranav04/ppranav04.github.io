@@ -1,5 +1,5 @@
 ---
-// Shell for /blog and /books pages: the paper header and footer, a "Writing" title with
+// Shell for /blog and /books pages: the paper header and footer, an "Archive" title with
 // Blog / Books tabs on the list pages, or a back link on a single post or book.
 import Layout from './PaperLayout.astro';
 import Header from '../components/paper/Header.astro';
@@ -28,8 +28,8 @@ const tabs = [
           <a class="back" href={`/${tab}`}>← {tab === 'blog' ? 'Blog' : 'Books'}</a>
         ) : (
           <div class="head">
-            <h1>Writing</h1>
-            <nav class="tabs" aria-label="Writing">
+            <h1>Archive</h1>
+            <nav class="tabs" aria-label="Archive">
               {tabs.map((t) => (
                 <a href={t.href} aria-current={t.id === tab ? 'page' : undefined}>{t.label}</a>
               ))}

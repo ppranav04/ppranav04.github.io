@@ -5,50 +5,69 @@ import { getBooks, hasReview } from '../../lib/writing';
 import { profile } from '../../data/site';
 
 const books = await getBooks();
+// books still being read sit in their own row above the finished ones
+const groups = [
+  { label: 'Currently reading', items: books.filter((b) => b.data.reading) },
+  { label: 'Read', items: books.filter((b) => !b.data.reading) },
+].filter((g) => g.items.length > 0);
 ---
 
 <WritingLayout title={`Books - ${profile.name}`} description={`Books ${profile.name} has read.`} tab="books">
   {books.length === 0 ? (
     <p class="empty">No books yet.</p>
   ) : (
-    <ul class="shelf">
-      {books.map((b) => {
-        // a click goes to the book's Goodreads page, else to its review here, else nowhere
-        const href = b.data.goodreads ?? (hasReview(b) ? `/books/${b.id}` : undefined);
-        const Tag = href ? 'a' : 'div';
-        const external = Boolean(b.data.goodreads);
-        return (
-          <li>
-            <Tag
-              href={href}
-              class="book"
-              target={external ? '_blank' : undefined}
-              rel={external ? 'noopener' : undefined}
-              aria-label={external ? `${b.data.title} by ${b.data.author}${b.data.rating ? `, rated ${b.data.rating} out of 5` : ''}, on Goodreads (opens in a new tab)` : undefined}
-            >
-              <Cover title={b.data.title} author={b.data.author} color={b.data.color} image={b.data.cover} />
-              <h3>{b.data.title}</h3>
-              <p>{b.data.author}</p>
-              {b.data.rating && (
-                <span class="rating" role="img" aria-label={`Rated ${b.data.rating} out of 5`}>
-                  {/* faint dots underneath, filled dots on top clipped to the score, so 4.8 shows as 4.8 */}
-                  <span class="dots" style={`--fill:${(b.data.rating / 5) * 100}%`}>
-                    <span class="off">●●●●●</span>
-                    <span class="on" aria-hidden="true">●●●●●</span>
-                  </span>
-                  <span class="num">{b.data.rating}</span>
-                </span>
-              )}
-              {b.data.sample && <span class="sample">sample</span>}
-            </Tag>
-          </li>
-        );
-      })}
-    </ul>
+    groups.map((g) => (
+      <div class="group">
+        <h2 class="group-title">{g.label}</h2>
+        <ul class="shelf">
+          {g.items.map((b) => {
+            // a click goes to the book's Goodreads page, else to its review here, else nowhere
+            const href = b.data.goodreads ?? (hasReview(b) ? `/books/${b.id}` : undefined);
+            const Tag = href ? 'a' : 'div';
+            const external = Boolean(b.data.goodreads);
+            return (
+              <li>
+                <Tag
+                  href={href}
+                  class="book"
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener' : undefined}
+                  aria-label={external ? `${b.data.title} by ${b.data.author}${b.data.rating ? `, rated ${b.data.rating} out of 5` : ''}, on Goodreads (opens in a new tab)` : undefined}
+                >
+                  <Cover title={b.data.title} author={b.data.author} color={b.data.color} image={b.data.cover} />
+                  <h3>{b.data.title}</h3>
+                  <p>{b.data.author}</p>
+                  {b.data.rating && (
+                    <span class="rating" role="img" aria-label={`Rated ${b.data.rating} out of 5`}>
+                      {/* faint dots underneath, filled dots on top clipped to the score, so 4.8 shows as 4.8 */}
+                      <span class="dots" style={`--fill:${(b.data.rating / 5) * 100}%`}>
+                        <span class="off">●●●●●</span>
+                        <span class="on" aria-hidden="true">●●●●●</span>
+                      </span>
+                      <span class="num">{b.data.rating}</span>
+                    </span>
+                  )}
+                  {b.data.sample && <span class="sample">sample</span>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))
   )}
 </WritingLayout>
 
 <style>
+  .group + .group {
+    margin-top: 3rem;
+  }
+
+  .group-title {
+    margin: 0 0 1.25rem;
+    font-size: 1.25rem;
+  }
+
   .shelf {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));

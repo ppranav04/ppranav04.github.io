@@ -10,8 +10,12 @@ export async function getPosts() {
 
 export async function getBooks() {
   const books = await getCollection('books', visible);
-  // newest read first; books without a date go last
-  return books.sort((a, b) => (b.data.read?.valueOf() ?? 0) - (a.data.read?.valueOf() ?? 0));
+  // shelf order: by `order` (1 = read most recently), then newest read date; unnumbered books go last
+  return books.sort(
+    (a, b) =>
+      (a.data.order ?? Infinity) - (b.data.order ?? Infinity) ||
+      (b.data.read?.valueOf() ?? 0) - (a.data.read?.valueOf() ?? 0),
+  );
 }
 
 // where the header's "Writing" link goes: the blog if it has posts, else the bookshelf, else nowhere

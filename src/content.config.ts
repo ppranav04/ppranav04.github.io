@@ -22,6 +22,8 @@ const books = defineCollection({
       title: z.string(),
       author: z.string(),
       read: z.coerce.date().optional(), // when you finished it
+      order: z.number().optional(), // place on the shelf: 1 = read most recently
+      reading: z.boolean().default(false), // still reading: shown under "Currently reading", no rating yet
       rating: z.number().min(0).max(5).optional(), // out of 5, decimals allowed (4.8)
       quote: z.string().optional(), // favourite line
       goodreads: z.string().url().optional(), // where a click on the book goes

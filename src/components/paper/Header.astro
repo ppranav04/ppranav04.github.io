@@ -14,8 +14,8 @@ const writing = await writingHref(); // hidden until there is a post or a book t
 const links = [
   ...(onProjects || onWriting ? [{ href: '/', label: 'Home' }] : []),
   ...(onProjects ? [] : [{ href: '/projects', label: 'Projects' }]),
-  ...(writing && !onWriting ? [{ href: writing, label: 'Writing' }] : []),
   { href: onHome ? '#experience' : '/#experience', label: 'Experience' },
+  ...(writing && !onWriting ? [{ href: writing, label: 'Archive' }] : []),
   { href: '#contact', label: 'Contact' },
 ];
 ---

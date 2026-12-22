@@ -53,35 +53,13 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'BT-101: Autonomous Manipulation Platform',
-    description:
-      'Imitation learning on LeRobot\'s SO-101 arms. I developed joystick and leader-follower teleop, and currently I\'m recording demonstrations to train an ACT policy.\nNext: Diffusion Policy and a voice-responsive assistant that moves expressively as it talks.',
-    tech: ['Python', 'PyTorch', 'LeRobot', 'ACT', 'W&B'],
-    repo: 'https://github.com/ppranav04/BT-101',
-    status: ['in progress'],
-    featured: true,
-    media: [
-      {
-        type: 'video',
-        src: '/projects/bt-101/leader-follower.mp4',
-        poster: '/projects/bt-101/leader-follower-poster.jpg',
-        alt: 'Leader-follower teleoperation of the SO-101 arm pair',
-      },
-      {
-        type: 'video',
-        src: '/projects/bt-101/joystick.mp4',
-        poster: '/projects/bt-101/joystick-poster.jpg',
-        alt: 'Joystick teleoperation of the SO-101 arm',
-      },
-    ],
-  },
-  {
     title: 'SO-101 Manipulation Stack',
     description:
       'A ROS 2 stack for LeRobot\'s SO-101 arm, built towards camera-guided pick-and-place.\nI developed a C++ ros2_control driver for the arm\'s servo bus, so the same controllers run on mock hardware, in Gazebo and on the real arm.\nNext: MoveIt 2 with a closed-form IK plugin, hand-eye calibration and RGB pick-and-place.',
     tech: ['C++', 'ROS 2 Jazzy', 'ros2_control', 'Gazebo Harmonic', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/ppranav04/so101_manipulation_stack',
     status: ['in progress'],
+    featured: true,
     media: [
       {
         type: 'video',
@@ -95,6 +73,27 @@ export const projects: Project[] = [
         fit: 'contain',
         alt: 'SO-101 robot model in RViz',
         label: 'simulation',
+      },
+    ],
+  },
+  {
+    title: 'SO-101 Teleoperation',
+    description:
+      'Joystick and leader-follower teleoperation for LeRobot\'s SO-101 arms.\nI developed both modes directly on the Feetech servo SDK instead of using LeRobot\'s teleop: servo register reads and writes, leader-to-follower position mapping, joint limits and the control loop. Both run on the real arms.',
+    tech: ['Python', 'Feetech servo SDK', 'pygame', 'Serial bus servos'],
+    repo: 'https://github.com/ppranav04/so101-teleop',
+    media: [
+      {
+        type: 'video',
+        src: '/projects/bt-101/leader-follower.mp4',
+        poster: '/projects/bt-101/leader-follower-poster.jpg',
+        alt: 'Leader-follower teleoperation of the SO-101 arm pair',
+      },
+      {
+        type: 'video',
+        src: '/projects/bt-101/joystick.mp4',
+        poster: '/projects/bt-101/joystick-poster.jpg',
+        alt: 'Joystick teleoperation of the SO-101 arm',
       },
     ],
   },
