@@ -1,0 +1,174 @@
+---
+// Homepage strip: the 3 newest blog posts and the newest books. Hidden when there is nothing yet.
+import Cover from './Cover.astro';
+import { getPosts, getBooks, hasReview, readingTime, fmtDate } from '../lib/writing';
+
+const posts = (await getPosts()).slice(0, 3);
+const books = (await getBooks()).slice(0, 4);
+---
+
+{
+  (posts.length > 0 || books.length > 0) && (
+    <section id="archive">
+      <div class="container">
+        <h2 class="section-title">archive</h2>
+        <div class:list={['cols', { solo: posts.length === 0 || books.length === 0 }]}>
+          {posts.length > 0 && (
+            <div>
+              <div class="col-head">
+                <h3 class="label">// blog</h3>
+                <a href="/blog" class="all">all posts →</a>
+              </div>
+              <ol class="posts">
+                {posts.map((p) => (
+                  <li>
+                    <a href={`/blog/${p.id}`}>
+                      <span class="meta">
+                        {fmtDate(p.data.date)} · {readingTime(p.body)} min
+                      </span>
+                      <span class="title">{p.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {books.length > 0 && (
+            <div>
+              <div class="col-head">
+                <h3 class="label">// bookshelf</h3>
+                <a href="/books" class="all">all books →</a>
+              </div>
+              <ul class="shelf">
+                {books.map((b) => (
+                  <li>
+                    <a href={b.data.goodreads ?? (hasReview(b) ? `/books/${b.id}` : '/books')} target={b.data.goodreads ? '_blank' : undefined} rel={b.data.goodreads ? 'noopener' : undefined} aria-label={`${b.data.title} by ${b.data.author}${b.data.goodreads ? ', on Goodreads (opens in a new tab)' : ''}`}>
+                      <Cover title={b.data.title} author={b.data.author} color={b.data.color} image={b.data.cover} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .cols {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 3rem;
+  }
+
+  .cols.solo {
+    grid-template-columns: 1fr;
+  }
+
+  .col-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--slate);
+  }
+
+  .all {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .all:hover {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .posts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .posts a {
+    display: block;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--border);
+    color: inherit;
+  }
+
+  .posts li:last-child a {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .posts a:hover {
+    text-decoration: none;
+  }
+
+  .posts a:hover .title {
+    color: var(--chrome);
+    transform: translateX(4px);
+  }
+
+  .meta {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .title {
+    display: block;
+    margin-top: 0.2rem;
+    font-weight: 600;
+    font-size: 1.05rem;
+    transition:
+      color 0.15s,
+      transform 0.2s;
+  }
+
+  .shelf {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.8rem;
+  }
+
+  .shelf a :global(.cover) {
+    transition: transform 0.25s;
+  }
+
+  .shelf a:hover :global(.cover) {
+    transform: translateY(-4px) rotate(-1deg);
+  }
+
+  .shelf :global(.cover) {
+    padding: 0.6rem 0.5rem 0.7rem 0.8rem;
+  }
+
+  .shelf :global(.cover .t) {
+    font-size: 0.78rem;
+  }
+
+  .shelf :global(.cover .a) {
+    font-size: 0.5rem;
+  }
+
+  @media (max-width: 820px) {
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+  }
+</style>

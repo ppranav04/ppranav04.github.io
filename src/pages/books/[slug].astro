@@ -1,0 +1,111 @@
+---
+import { render } from 'astro:content';
+import Writing from '../../layouts/Writing.astro';
+import Cover from '../../components/Cover.astro';
+import { getBooks, hasReview, fmtDate } from '../../lib/writing';
+
+export async function getStaticPaths() {
+  const books = (await getBooks()).filter(hasReview);
+  return books.map((book) => ({ params: { slug: book.id }, props: { book } }));
+}
+
+const { book } = Astro.props;
+const { Content } = await render(book);
+const b = book.data;
+---
+
+<Writing title={`${b.title} review - Pranav`} description={`My review of ${b.title} by ${b.author}.`} tab="books" tabs={false}>
+  <article>
+    <div class="top">
+      <div class="cover-wrap">
+        <Cover title={b.title} author={b.author} color={b.color} image={b.cover} size="lg" />
+      </div>
+      <div>
+        {b.read && <div class="meta">read {fmtDate(b.read)}</div>}
+        <h1>{b.title}</h1>
+        <p class="author">{b.author}</p>
+        {
+          b.rating && (
+            <div class="rating" aria-label={`${b.rating} out of 5`}>
+              {'●'.repeat(b.rating)}
+              <span class="off">{'●'.repeat(5 - b.rating)}</span>
+              <span class="num">{b.rating}/5</span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+
+    {b.quote && <blockquote class="fav">“{b.quote}”</blockquote>}
+
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Writing>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 2rem;
+    align-items: end;
+    margin-bottom: 2rem;
+  }
+
+  .meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    line-height: 1.1;
+    margin: 0.5rem 0 0.3rem;
+  }
+
+  .author {
+    margin: 0 0 0.8rem;
+    color: var(--muted);
+  }
+
+  .rating {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--chrome);
+  }
+
+  .rating .off {
+    color: var(--border);
+  }
+
+  .num {
+    margin-left: 0.5rem;
+    letter-spacing: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .fav {
+    margin: 0 0 2rem;
+    padding: 1rem 1.3rem;
+    border-left: 2px solid var(--chrome);
+    background: var(--bg-elev);
+    border-radius: 0 8px 8px 0;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--text);
+  }
+
+  @media (max-width: 560px) {
+    .top {
+      grid-template-columns: 120px 1fr;
+      gap: 1.2rem;
+    }
+  }
+</style>

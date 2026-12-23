@@ -1,19 +1,24 @@
 ---
 import { profile } from '../data/site';
 
+import { writingHref } from '../lib/writing';
+
 const city = profile.location.split(',')[0]; // 'Chennai'
 
+// '/#…' so the links also work from the blog and bookshelf pages
+const writing = await writingHref(); // the blog once it has posts, else the bookshelf
 const links = [
-  { href: '#about', label: 'about' },
-  { href: '#projects', label: 'projects' },
-  { href: '#experience', label: 'experience' },
-  { href: '#contact', label: 'contact' },
+  { href: '/#about', label: 'about' },
+  { href: '/#projects', label: 'projects' },
+  { href: '/#experience', label: 'experience' },
+  ...(writing ? [{ href: writing, label: 'archive' }] : []),
+  { href: '/#contact', label: 'contact' },
 ];
 ---
 
 <header>
   <nav class="container">
-    <a href="#top" class="logo" aria-label={`Back to top. Local time in ${city}`}>
+    <a href="/#top" class="logo" aria-label={`Back to top. Local time in ${city}`}>
       <span class="status" aria-hidden="true"></span>{city.toLowerCase()} · <time data-clock>--:--</time> IST
     </a>
     <ul>
@@ -217,6 +222,16 @@ const links = [
     }
     nav {
       justify-content: center;
+    }
+  }
+
+  /* phones: text and gaps scale with the screen so all five links and the switch fit */
+  @media (max-width: 480px) {
+    nav {
+      font-size: 2.9vw;
+    }
+    ul {
+      gap: 1.8vw;
     }
   }
 </style>
