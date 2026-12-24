@@ -34,6 +34,7 @@ const books = defineCollection({
       quote: z.string().optional(), // favourite line
       goodreads: z.string().url().optional(), // where a click on the book goes
       cover: image().optional(), // cover image, e.g. './covers/<slug>.jpg'
+      stack: z.array(image()).default([]), // a series as one entry: more covers, shown stacked behind `cover`
       color: z.string().default('#1f2a33'), // fallback cover colour
       sample: z.boolean().default(false),
     }),
