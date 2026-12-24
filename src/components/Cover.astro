@@ -9,11 +9,19 @@ interface Props {
   color: string;
   size?: 'sm' | 'lg';
   image?: ImageMetadata;
+  stack?: ImageMetadata[]; // a series: these covers sit behind `image`, nearest first
 }
 
-const { title, author, color, size = 'sm', image } = Astro.props;
+const { title, author, color, size = 'sm', image, stack = [] } = Astro.props;
 ---
 
+{image && stack.length > 0 ? (
+<div class="stack" style={`--n:${stack.length}`} aria-hidden="true">
+  {[image, ...stack].map((src, i) => (
+    <Image src={src} alt="" width={size === 'lg' ? 360 : 240} style={`--i:${i};z-index:${stack.length - i}`} />
+  ))}
+</div>
+) : (
 <div class:list={['cover', size]} style={`--c:${color}`} aria-hidden="true">
   {
     image ? (
@@ -28,6 +36,7 @@ const { title, author, color, size = 'sm', image } = Astro.props;
   }
   <span class="spine"></span>
 </div>
+)}
 
 <style>
   .cover {
@@ -46,6 +55,30 @@ const { title, author, color, size = 'sm', image } = Astro.props;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     color: #e5e4e2;
     overflow: hidden;
+  }
+
+  /* series: the front cover sits bottom left, the rest step up and to the right behind it */
+  .stack {
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 2 / 3;
+    transition: transform 0.25s;
+  }
+
+  .stack img {
+    --step: calc(30% / var(--n));
+    position: absolute;
+    left: calc(var(--step) * var(--i));
+    bottom: calc(var(--step) * var(--i));
+    width: 70%;
+    height: 70%;
+    object-fit: cover;
+    border-radius: 2px 5px 5px 2px;
+    box-shadow: 1px -1px 5px rgba(0, 0, 0, 0.45);
+  }
+
+  :global(.book:hover) .stack {
+    transform: translateY(-4px) rotate(-1deg);
   }
 
   .img {
