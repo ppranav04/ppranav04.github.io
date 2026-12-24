@@ -2,9 +2,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-// Blog posts: src/content/blog/<slug>.md
+// Blog posts: public/blogs/<Post name>/<anything>.md, with its images beside it.
+// The folder name becomes the URL: "Notes on pi1" -> /blog/notes-on-pi1
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({
+    pattern: '*/*.md',
+    base: './public/blogs',
+    generateId: ({ entry }) =>
+      decodeURI(entry).split('/')[0].toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),

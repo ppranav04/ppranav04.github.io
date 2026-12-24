@@ -1,4 +1,8 @@
-# Notes on π₁
+---
+title: "Notes on π₁"
+description: "Action native pre-training for long horizon reasoning and dexterous control"
+date: 2026-12-23
+---
 
 Action native pre-training for long horizon reasoning and dexterous control.
 
@@ -187,5 +191,5 @@ These results come from Physical Intelligence's own evaluation.
 
 ## 8. References
 
-- <a id="ref-π₁"></a>**Physical Intelligence** (2026). *Action-native pre-training for long-horizon reasoning and dexterous control* ($\pi_1$). [Paper PDF](https://www.pi.website/download/pi1.pdf) | [Project Page](https://www.pi.website/blog/pi1)
+- <a id="ref-π₁"></a>**Physical Intelligence** (2026). *Action-native pre-training for long-horizon reasoning and dexterous control* (π₁). [Paper PDF](https://www.pi.website/download/pi1.pdf) | [Project Page](https://www.pi.website/blog/pi1)
 - [How This Robot Brain Learned to Do Long Tasks [Pi-1]](https://youtu.be/v3gYns1j3iY)
