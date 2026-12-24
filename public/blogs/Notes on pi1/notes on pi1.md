@@ -20,7 +20,7 @@ Action native pre-training for long horizon reasoning and dexterous control.
 - VLA: A language model backbone input with visual data is trained to produce robot actions and these actions are discrete tokens which are directly predicted by the model or a diffusion/flow matching action expert is attached.
 - Video diffusion model with action as an additional modality which is denoised alongside future frames where language is input through a frozen text encoder.
 - Using large pre-trained VLM to control robots through explicit interfaces.
-- Action chunk - many moments of actions at once instead of a calculating each step.
+- Action chunk - many moments of actions at once instead of calculating each step.
 
 ### 2.2 Actions as tokens
 
@@ -46,7 +46,7 @@ Better representation of motion for reduced token representation - FAST (Frequen
 
 - The architecture uses VLM + action expert method like in π₀.₅, where the VLM has 3 Billion parameters whereas the Action Expert has 0.3 B parameters.
 - The VLM backbone outputs the KV (Key-Value) cache. The Action Expert queries it and outputs the action chunks.
-- Images and words have its own weights and the action expert has its own weight - Mixture of Transformers method.
+- Images and words have their own weights and the action expert has its own weights - Mixture of Transformers method.
 - The backbone learns action chunks as discrete tokens while action expert learns the same chunks as continuous motion.
 
 ## 3. What Action-native pre-training means
@@ -61,7 +61,7 @@ Better representation of motion for reduced token representation - FAST (Frequen
 
 - It consists of a VLM backbone, a generation expert and a value expert.
 - It has a Mixture of Transformers architecture where the experts can access the KV cache of the backbone.
-- The training recipe for the value, action and video generation follows Knowledge Insulation so that the weights of the backbone do not get infected by the gradients.
+- The training recipe for the value, action and video generation follows Knowledge Insulation so that the weights of the backbone are not affected by the gradients.
 
 ![Architecture](Architecture.png)
 
@@ -86,7 +86,7 @@ Better representation of motion for reduced token representation - FAST (Frequen
 - For actions the flow matching occurs in the action space while the video prediction happens in the latent space of a variational autoencoder (VAE).
 - The expert is trained on both action chunks and future video latents within a single sequence.
 - Conditional flow matching is used to model action chunks and future video latents in a single forward pass. An asymmetric attention mask lets the future video latents attend to the action embeddings, but not vice versa, so action prediction never depends on future video tokens.
-- This results in video generation not required during inference.
+- So video generation is not required during inference.
 - Knowledge insulation is used to attend to KV cache without the gradient affecting the backbone.
 
 ### 4.5 Value expert
@@ -103,20 +103,20 @@ So a better question is asked: Is this action better or worse than what usually 
 - Value expert model gives V and Q.
 - V: how often the robot succeeds from this situation, acting as it usually does.
 - Q: how often it succeeds from the same situation if it takes this particular action chunk first, then carries on as usual.
-- It then converts it into a rank so that we can get the best motion in every task actions.
+- It then converts it into a rank so that we can get the best motion for every task.
 - The value expert is used only in training, to calculate the rank. The backbone receives a rank as input in both training and inference, where we choose it.
 
 ### 4.6 Advantage conditioning
 
 - Advantage = Q - V
 - Continuous quantile representation, rank = q ∈ [0, 1],  where q → 1 gives near-optimal behaviour and q = 0 gives standard behaviour cloning.
-- Using distributional Temporal Difference (TD) - learning loss both V (value function) and Q-function.
-- V and Q are learned at the same time as the policy training via a value expert attached to the back bone.
+- Both V (value function) and the Q-function are learned with a distributional Temporal Difference (TD) loss.
+- V and Q are learned at the same time as the policy training via a value expert attached to the backbone.
 
 ## 5. Multi-level embodied reasoning:
 
 - You need to reason when doing a task because it's not only about what to do next but also deciding how to do it.
-- Instead of outputting low level action π₁ has intermediate reasoning like tracking task progress, maintain internal state, and plan future actions.
+- Instead of outputting low level action π₁ has intermediate reasoning like tracking task progress, maintaining internal state, and planning future actions.
 - These operate at different time scales.
 - The reasoning is structured as the following.
 
@@ -126,7 +126,7 @@ So a better question is asked: Is this action better or worse than what usually 
 - First describes the scene and then checks the status of the most recent subtask and whether the active plan is complete and corrects memory if it disagrees with the observation and finally picks the next subtask after checking preconditions such as reachability and gripper availability.
 - The same base of action-native robot data teaches the model to produce diverse motions and to reason on various planes like task progress and recover from failures.
 - This reasoning lets the common sense the model already has shape its motion.
-- Embodied CoT found that training a policy to reason before acting improves generalization.
+- Embodied CoT found that training a policy to reason before acting improves generalisation.
 
 ### 5.2 Motion level reasoning
 
@@ -166,7 +166,7 @@ Task length is measured by expert human teleoperation time.
 - π₀.₇ - 39s
 - π₁ - 6 min and 53 s
 
-GPT-6.2 Astra and Fable 5.2 struggle the most with the dextrous components of a task, especially in cluttered environments.
+GPT-6.2 Astra and Fable 5.2 struggle the most with the dexterous components of a task, especially in cluttered environments.
 
 ### 7.2 Success throughput
 
@@ -180,13 +180,13 @@ Success throughput was also calculated to know how quickly the model completes t
 ![Ablations](Ablations.png)
 *Ablations: Figure 17 from the π₁ paper*
 
-The PI team took ablations of key design decisions such as:
+The PI team ran ablations of key design decisions such as:
 - no video co-training: remove the video prediction loss in the generation expert at training time.
-- no reasoning: removes advance inference-time reasoning and directly maps from instruction to subtask to action similar to π₀.₅.
+- no reasoning: removes advanced inference-time reasoning and directly maps from instruction to subtask to action similar to π₀.₅.
 - no advantage: sets the inference-time advantage quantile to q = 0, mimicking a standard behaviour cloning policy without advantage conditioning, to evaluate the contribution from RL.
 - Qwen3-VL base: fine-tunes the off-the-shelf Qwen3-VL VLM of the same size as π₁ as opposed to the action native VLM recipe (conventional VLA training recipe).
 
-The ablations chart tells that successes and task progress dropped significantly when the conventional VLA training recipe was used and this had the largest effect of the changes tested.
+The ablations chart shows that successes and task progress dropped significantly when the conventional VLA training recipe was used and this had the largest effect of the changes tested.
 These results come from Physical Intelligence's own evaluation.
 
 ## 8. References
