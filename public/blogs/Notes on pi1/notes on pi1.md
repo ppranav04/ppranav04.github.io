@@ -11,7 +11,7 @@ Action native pre-training for long horizon reasoning and dexterous control.
 - π₁ is a multi-modal model with action-native pre-training.
 - Currently robot models are good at doing one specialised thing but robot foundation models need to do long horizon tasks like cleaning a kitchen or bedroom which requires following complex prompts, common-sense reasoning, long-horizon planning and intelligent error handling. This is where π₁ has advanced.
 - Current VLA models work well for short skills but not longer tasks.
-- General models (LLMs) have understanding but are clumsy and robot models are good at skills but loses track in longer tasks.
+- General models (LLMs) have understanding but are clumsy and robot models are good at skills but lose track in longer tasks.
 
 ## 2. Background
 
@@ -25,27 +25,27 @@ Action native pre-training for long horizon reasoning and dexterous control.
 ### 2.2 Actions as tokens
 
 How some models produce action:
-- Convert actions to tokens by representing the motion curve to 256 bins.
+- Convert actions to tokens by dividing the joint range into 256 bins.
 
 ![action tokens](action_tokens.png)
 
 ```
 Simplified formula for a joint that moves from 0° to 180°.
-(angle/180) * (bin) =  [x] token
+round((angle / 180) * 255) = token
 ```
 
 RT-2 uses this idea:
 - These same tokens are used to teach a pre-trained VLM, so the same network can describe an image and move an arm.
 
-But dextrous robot needs 50 commands in a second.
-For example, 7 dof x 50 = 350 tokens.
+But a dexterous robot needs 50 commands in a second.
+For example, 7 dof x 50 = 350 tokens per second.
 
 Better representation of motion for reduced token representation - FAST (Frequency-space Action Sequence Tokenization).
 
 ### 2.3 Backbone + action expert
 
 - The architecture uses VLM + action expert method like in π₀.₅, where the VLM has 3 Billion parameters whereas the Action Expert has 0.3 B parameters.
-- Model outputs KV (Key Value) cache and the Action Expert sends a query to get the key-value pairs and models the output action chunks.
+- The VLM backbone outputs the KV (Key-Value) cache. The Action Expert queries it and outputs the action chunks.
 - Images and words have its own weights and the action expert has its own weight - Mixture of Transformers method.
 - The backbone learns action chunks as discrete tokens while action expert learns the same chunks as continuous motion.
 
@@ -55,7 +55,7 @@ Better representation of motion for reduced token representation - FAST (Frequen
 - In this method instead of starting with a pretrained vision-language model, they paired a language only model, with their own vision encoder and jointly trained vision and action for better action representations.
 - This makes the model reason at multiple levels before predicting actions.
 - This pre-training also grounds strong spatial perception capabilities, making it competitive with SOTA multi-modal LLMs that have orders of magnitude more parameters.
-- To put it simple, the model understands the environment with actions in mind.
+- To put it simply, the model understands the environment with actions in mind.
 
 ## 4. Architecture
 
@@ -85,7 +85,7 @@ Better representation of motion for reduced token representation - FAST (Frequen
 - This predicts both the video and the action through flow-matching, we call it the generation expert.
 - For actions the flow matching occurs in the action space while the video prediction happens in the latent space of a variational autoencoder (VAE).
 - The expert is trained on both action chunks and future video latents within a single sequence.
-- Conditional flow matching is used to model action chunks and future video latents in a single forward pass. An asymmetric attention mask is used where video latents can be accessed using embeddings of actions but not vice versa so that action prediction never depends on future video tokens.
+- Conditional flow matching is used to model action chunks and future video latents in a single forward pass. An asymmetric attention mask lets the future video latents attend to the action embeddings, but not vice versa, so action prediction never depends on future video tokens.
 - This results in video generation not required during inference.
 - Knowledge insulation is used to attend to KV cache without the gradient affecting the backbone.
 
@@ -96,7 +96,7 @@ But this is not enough to determine whether the action is optimal or not.
 
 So a better question is asked: Is this action better or worse than what usually happens here?
 
-- For this we use another expert to make this prediction of whether this attempt will end well and predicts, for example, a single float between 0 and 1, where
+- For this we use another expert to make this prediction of whether this attempt will end well and predicts, for example, a single float between 0 and 1 (simplified), where
   - Successful attempt - 1
   - Failed - 0.
  - This tells us whether things are getting better or worse.
@@ -109,9 +109,9 @@ So a better question is asked: Is this action better or worse than what usually 
 ### 4.6 Advantage conditioning
 
 - Advantage = Q - V
-- Continuous quantile representation, rank = q ∈ [0, 1], indicating how optimal a given action is.
+- Continuous quantile representation, rank = q ∈ [0, 1],  where q → 1 gives near-optimal behaviour and q = 0 gives standard behaviour cloning.
 - Using distributional Temporal Difference (TD) - learning loss both V (value function) and Q-function.
-- The value function is learned the same time as the policy training via a value expert attached to the back bone.
+- V and Q are learned at the same time as the policy training via a value expert attached to the back bone.
 
 ## 5. Multi-level embodied reasoning:
 
@@ -126,7 +126,7 @@ So a better question is asked: Is this action better or worse than what usually 
 - First describes the scene and then checks the status of the most recent subtask and whether the active plan is complete and corrects memory if it disagrees with the observation and finally picks the next subtask after checking preconditions such as reachability and gripper availability.
 - The same base of action-native robot data teaches the model to produce diverse motions and to reason on various planes like task progress and recover from failures.
 - This reasoning lets the common sense the model already has shape its motion.
-- Training a policy to reason before acting improves generalization.
+- Embodied CoT found that training a policy to reason before acting improves generalization.
 
 ### 5.2 Motion level reasoning
 
@@ -148,7 +148,7 @@ Memory (MEM) -> Plan, list of objects (New in π₁) -> last step done (Inner Mo
 
 #### To make it faster:
 
-- The model decides how much to think based on situations and a draft model guesses the next few words and the large model only verifies, this is known as speculative decoding.
+- The model decides how much to think based on situations and a draft model guesses the next few tokens and the large model only verifies, this is known as speculative decoding.
 
 ## 6. Evaluation
 
@@ -160,7 +160,7 @@ For evaluation, the model's physical task horizon is taken:
 - Over 10,000 episodes and 600 hours of evaluation in unseen environments. About half of the shortest quarter of tasks resembled a training example, but none of the longest quarter did.
 
 ### 7.1 Task horizon
-
+Task length is measured by expert human teleoperation time.
 - π₀.₅ - 8 s
 - Frontier LLMs: Fable 5.2 - 20 s and GPT-6.2 Astra - 32 s
 - π₀.₇ - 39s
