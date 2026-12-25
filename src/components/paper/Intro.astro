@@ -16,7 +16,7 @@ const [latest] = await getPosts(); // newest first; the block hides when there a
 </section>
 
 <div class="bio">
-  {profile.bio.map((p) => <p>{p}</p>)}
+  {profile.bio.map((p) => <p set:html={p} />)}
   <div class="links-row">
     <p class="links">
       <a href={profile.resumeUrl} target="_blank" rel="noopener">Resume</a>

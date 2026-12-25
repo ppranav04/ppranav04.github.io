@@ -21,7 +21,7 @@ import Contributions from './Contributions.astro';
         <p class="tagline">{profile.tagline}</p>
 
         <div class="bio">
-          {profile.bio.map((p) => <p>{p}</p>)}
+          {profile.bio.map((p) => <p set:html={p} />)}
         </div>
 
         <dl class="skills">

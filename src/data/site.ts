@@ -6,9 +6,10 @@ export const profile = {
   location: 'Chennai, India',
   descriptors: ['robotics', 'software', 'engineer'], // [] hides the line
   tagline: 'Building the robots science fiction promised us.',
+  // bio paragraphs may contain HTML (links, line breaks)
   bio: [
-    "I'm 22 and I love robot software. I've been working with robot learning models to understand how they work, and thanks to my mechatronics degree I'm pretty good with the electrical and mechanical side too. I absolutely love seeing robots move with the code I write.",
-    "Besides robotics, I read classics, go to the gym and love gaming. I'm a big sci-fi fan, my favourites are Interstellar and Pacific Rim.",
+    "I'm 22 and I love robot software.<br>I'm currently interning at <a href='https://www.vanarrobots.com/' target='_blank' rel='noopener'>Vanar Robots</a>, working on robot learning for humanoid manipulation.<br>I absolutely love seeing robots move with the code I write.",
+    "I read classics, go to the gym and love gaming. I'm a big sci-fi fan, my favourites are Interstellar and Pacific Rim.",
   ],
   // grouped skills: one row per group in the hero
   skills: [
