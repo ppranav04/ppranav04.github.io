@@ -8,8 +8,8 @@ export const profile = {
   tagline: 'Building the robots science fiction promised us.',
   // bio paragraphs may contain HTML (links, line breaks)
   bio: [
-    "I'm 22 and I love robot software.<br>I'm currently interning at <a href='https://www.vanarrobots.com/' target='_blank' rel='noopener'>Vanar Robots</a>, working on robot learning for humanoid manipulation.<br>I absolutely love seeing robots move with the code I write.",
-    "I read classics, go to the gym and love gaming. I'm a big sci-fi fan, my favourites are Interstellar and Pacific Rim.",
+    "I'm 22 and currently interning at <a href='https://www.vanarrobots.com/' target='_blank' rel='noopener'>Vanar Robots</a>, working on robot learning for humanoid manipulation.<br>I absolutely love seeing robots move with the code I write.",
+    "I also read classics, strength train and love to game. Big on sci-fi, Interstellar tops my list but Iron Man was where it all started.",
   ],
   // grouped skills: one row per group in the hero
   skills: [
