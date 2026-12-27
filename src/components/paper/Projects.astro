@@ -4,6 +4,7 @@ import { projects, type Project } from '../../data/site';
 // page: this is the whole /projects page, so its heading is the page title
 const { page = false } = Astro.props;
 const Heading = page ? 'h1' : 'h2';
+const shown = page ? projects : projects.slice(0, 3); // the home page shows the first three
 
 const inProgress = (p: Project) => p.status?.includes('in progress') ?? false;
 // still frame for the closed row: the first item's poster, or the image itself
@@ -13,7 +14,7 @@ const thumb = (p: Project) => p.media?.[0] && (p.media[0].poster ?? p.media[0].s
 <section id="projects">
   <Heading>Projects</Heading>
   <ol class="rows">
-    {projects.map((p) => (
+    {shown.map((p) => (
       <li>
         <details open={p.featured}>
           <summary>
@@ -60,6 +61,7 @@ const thumb = (p: Project) => p.media?.[0] && (p.media[0].poster ?? p.media[0].s
       </li>
     ))}
   </ol>
+  {shown.length < projects.length && <a class="more" href="/projects">See all {projects.length} projects</a>}
 </section>
 
 <script>
@@ -258,22 +260,20 @@ const thumb = (p: Project) => p.media?.[0] && (p.media[0].poster ?? p.media[0].s
     padding-left: calc(var(--thumb) + var(--gap));
   }
 
+  .more {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
+  /* phones: the preview sits on top of the text at full width */
   @media (max-width: 640px) {
-    li {
-      --thumb: 5.5rem;
-      --gap: 1rem;
+    summary {
+      grid-template-columns: 1fr;
+      gap: 1rem;
     }
-    .thumb {
-      aspect-ratio: 1;
-    }
-    .thumb .label {
-      top: auto;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      border-radius: 0;
-      padding-inline: 0;
-      text-align: center;
+    details:not([open]) + .links {
+      padding-left: 0;
     }
     .media {
       grid-template-columns: 1fr;

@@ -56,8 +56,8 @@ export const projects: Project[] = [
   {
     title: 'SO-101 Manipulation Stack',
     description:
-      'A ROS 2 stack for LeRobot\'s SO-101 arm, built towards camera-guided pick-and-place.\nI developed a C++ ros2_control driver for the arm\'s servo bus, so the same controllers run on mock hardware, in Gazebo and on the real arm.\nNext: MoveIt 2 with a closed-form IK plugin, hand-eye calibration and RGB pick-and-place.',
-    tech: ['C++', 'ROS 2 Jazzy', 'ros2_control', 'Gazebo Harmonic', 'Docker', 'GitHub Actions'],
+      'A ROS 2 stack for LeRobot\'s SO-101 arm, built towards camera-guided pick-and-place.\nI developed a C++ ros2_control driver for the arm\'s servo bus and set up MoveIt 2 on top, so the same controllers and motion planning run on mock hardware, in Gazebo and on the real arm.\nNext: a closed-form IK plugin, hand-eye calibration and RGB pick-and-place.',
+    tech: ['C++', 'ROS 2 Jazzy', 'ros2_control', 'MoveIt 2', 'Gazebo Harmonic', 'Docker', 'GitHub Actions'],
     repo: 'https://github.com/ppranav04/so101_manipulation_stack',
     status: ['in progress'],
     featured: true,
@@ -80,7 +80,7 @@ export const projects: Project[] = [
   {
     title: 'SO-101 Teleoperation',
     description:
-      'Joystick and leader-follower teleoperation for LeRobot\'s SO-101 arms.\nI developed both modes directly on the Feetech servo SDK instead of using LeRobot\'s teleop: servo register reads and writes, leader-to-follower position mapping, joint limits and the control loop. Both run on the real arms.',
+      'Joystick and leader-follower teleoperation for LeRobot\'s SO-101 arms.\nI developed both modes directly on the Feetech servo SDK instead of using LeRobot\'s teleop: servo register reads and writes, leader-to-follower position mapping, joint limits and the control loop. Both run on the real arms.\nI also profiled both loops and found the serial bus, not Python, sets their speed.',
     tech: ['Python', 'Feetech servo SDK', 'pygame', 'Serial bus servos'],
     repo: 'https://github.com/ppranav04/so101-teleop',
     media: [
@@ -101,7 +101,7 @@ export const projects: Project[] = [
   {
     title: 'G1 Sim-to-Sim: Humanoid RL Policy Deployment',
     description:
-      'A Unitree G1 walking policy taken out of its training framework and run in plain MuJoCo + ONNX Runtime from just a policy file and a spec.\nI trained it with PPO on MuJoCo Playground\'s existing G1 joystick task (default rewards), then developed the deployment side: a verified ONNX export, the spec, and a standalone runner stress-tested with action delay and pushes.',
+      'A Unitree G1 walking policy taken out of its training framework and run in plain MuJoCo + ONNX Runtime from just a policy file and a spec.\nI trained it with PPO on MuJoCo Playground\'s existing G1 joystick task (default rewards), then developed the deployment side: a verified ONNX export, the spec and a standalone runner.\nIn stress tests it kept walking through 1 m/s pushes and a 20 ms action delay, but fell at 40 ms.',
 
     tech: ['Python', 'MuJoCo', 'ONNX Runtime', 'PPO', 'JAX / Brax', 'MuJoCo Playground'],
     repo: 'https://github.com/ppranav04/g1-sim2sim',
@@ -174,7 +174,7 @@ export const projects: Project[] = [
   {
     title: 'SCARA Path Planner',
     description:
-      'My bachelor thesis at the Indira Gandhi Centre for Atomic Research.\nI developed a full path planner that builds a visibility graph around known obstacles and searches it with A* for the shortest collision-free path for a SCARA arm, and validated it on a real 1:1 test rig.\nBenchmarked against Dijkstra, it found the same optimal paths in about half the compute time.',
+      'My bachelor thesis at the Indira Gandhi Centre for Atomic Research.\nI developed a full path planner that builds a visibility graph around known obstacles and searches it with A* for the shortest collision-free path for a SCARA arm, and validated it on a real 1:1 test rig.\nBenchmarked against Dijkstra, it found the same optimal paths, with 48% less compute time at 10 obstacles.',
     tech: ['Codesys (ST / CFC / LD)', 'Visibility Graph', 'A*', 'Path Planning'],
     note: 'Ran on real hardware. The animation only illustrates the method; rig footage can\'t be shared publicly but is available on request.',
     media: [
@@ -195,7 +195,7 @@ export const projects: Project[] = [
   {
     title: 'Agrirover: Tomato-Harvesting Mobile Manipulator',
     description:
-      'A ROS 2 mobile robot with an arm that finds ripe tomatoes with a camera and picks them.',
+      'A ROS 2 mobile manipulator that detects ripe tomatoes with a camera and moves its arm to pick them.\nI led perception and manipulation in a team of three: YOLOv8 detection on a Jetson Orin Nano, 3D localisation from RealSense depth, and the inverse kinematics and servo control that move the arm to the fruit.',
     tech: ['ROS 2', 'YOLOv8', 'Jetson Orin Nano', 'RealSense D435', 'Arduino'],
     repo: 'https://github.com/ppranav04/agrirover',
     media: [
