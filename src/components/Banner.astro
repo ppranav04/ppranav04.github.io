@@ -41,6 +41,9 @@ const quote = 'talent is a pursued interest.';
     display: block;
     width: 100%;
     height: auto;
+    /* enlarge the figure in place without making the banner taller */
+    transform: scale(1.3);
+    transform-origin: 74% 50%;
   }
 
   /* quote sits in the empty paper to the left of the figure (figure is at ~74% across) */
@@ -62,6 +65,7 @@ const quote = 'talent is a pursued interest.';
       aspect-ratio: 2 / 1;
       object-fit: cover;
       object-position: 74% 50%;
+      transform: none;
     }
     blockquote {
       left: 6%;
