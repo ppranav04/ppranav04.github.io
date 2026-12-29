@@ -5,16 +5,16 @@ const city = profile.location.split(',')[0];
 import { writingHref } from '../../lib/writing';
 
 const path = Astro.url.pathname;
-const onHome = path === '/';
 const onProjects = /^\/projects\/?$/.test(path);
+const onExperience = /^\/experience\/?$/.test(path);
 const onWriting = /^\/(blog|books)(\/|$)/.test(path);
 const writing = await writingHref(); // hidden until there is a post or a book to show
 
 // on another page, "Home" takes the place of that page's own link
 const links = [
-  ...(onProjects || onWriting ? [{ href: '/', label: 'Home' }] : []),
+  ...(onProjects || onExperience || onWriting ? [{ href: '/', label: 'Home' }] : []),
   ...(onProjects ? [] : [{ href: '/projects', label: 'Projects' }]),
-  { href: onHome ? '#experience' : '/#experience', label: 'Experience' },
+  ...(onExperience ? [] : [{ href: '/experience', label: 'Experience' }]),
   ...(writing && !onWriting ? [{ href: writing, label: 'Archive' }] : []),
   { href: '#contact', label: 'Contact' },
 ];

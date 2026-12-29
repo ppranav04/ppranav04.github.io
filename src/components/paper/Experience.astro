@@ -1,15 +1,20 @@
 ---
 import { experience, education } from '../../data/site';
 
+// page: this is the whole /experience page, so its heading is the page title
+const { page = false } = Astro.props;
+const Heading = page ? 'h1' : 'h2';
+const shown = page ? experience : experience.slice(0, 3); // the home page shows the latest three
+
 const groups = [
-  { id: 'experience', label: 'Experience', entries: experience },
-  { id: 'education', label: 'Education', entries: education },
+  { id: 'experience', label: 'Experience', entries: shown, more: shown.length < experience.length },
+  ...(page ? [] : [{ id: 'education', label: 'Education', entries: education, more: false }]),
 ];
 ---
 
 {groups.map((g) => (
   <section id={g.id}>
-    <h2>{g.label}</h2>
+    <Heading>{g.label}</Heading>
     <ol class="rows">
       {g.entries.map((e) => (
         <li>
@@ -22,10 +27,26 @@ const groups = [
         </li>
       ))}
     </ol>
+    {g.more && <a class="more" href="/experience">See full experience</a>}
   </section>
 ))}
 
 <style>
+  h1 {
+    margin: 4rem 0 1.5rem;
+    font-family: var(--font-serif);
+    font-size: clamp(2.75rem, 9vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 1.25rem;
+    font-size: 0.9375rem;
+  }
+
   li {
     display: grid;
     grid-template-columns: 11rem 1fr;
