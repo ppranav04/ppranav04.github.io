@@ -8,8 +8,8 @@ export const profile = {
   tagline: 'Building the robots science fiction promised us.',
   // bio paragraphs may contain HTML (links, line breaks)
   bio: [
-    "I'm 22 and currently interning at <a href='https://www.vanarrobots.com/' target='_blank' rel='noopener'>Vanar Robots</a>, working on robot learning for humanoid manipulation.<br>I absolutely love seeing robots move with the code I write.",
-    "I also read classics, strength train and love to game. Big on sci-fi, Interstellar tops my list but Iron Man was where it all started.",
+    "I'm currently interning at <a href='https://www.vanarrobots.com/' target='_blank' rel='noopener'>Vanar Robots</a>, working on robot learning for humanoid manipulation.<br>I love seeing robots move with the code I write.",
+    "I also read classics, strength train and game. Big on sci-fi, Interstellar tops my list but Iron Man was where it all started.",
   ],
   // grouped skills: one row per group in the hero
   skills: [
@@ -174,7 +174,7 @@ export const projects: Project[] = [
   {
     title: 'SCARA Path Planner',
     description:
-      'My bachelor thesis at the Indira Gandhi Centre for Atomic Research.\nI developed a full path planner that builds a visibility graph around known obstacles and searches it with A* for the shortest collision-free path for a SCARA arm, and validated it on a real 1:1 test rig.\nBenchmarked against Dijkstra, it found the same optimal paths, with 48% less compute time at 10 obstacles.',
+      'My bachelor thesis at the Indira Gandhi Centre for Atomic Research.\nI developed a full path planner that builds a visibility graph around known obstacles and searches it with A* for the shortest collision-free path for a SCARA arm, and validated it on a real 1:1 test rig, with tracking error within the ±2 mm tolerance.\nBenchmarked against Dijkstra, it found the same optimal paths, with 48% less compute time at 10 obstacles.',
     tech: ['Codesys (ST / CFC / LD)', 'Visibility Graph', 'A*', 'Path Planning'],
     note: 'Ran on real hardware. The animation only illustrates the method; rig footage can\'t be shared publicly but is available on request.',
     media: [
@@ -195,7 +195,7 @@ export const projects: Project[] = [
   {
     title: 'Agrirover: Tomato-Harvesting Mobile Manipulator',
     description:
-      'A ROS 2 mobile manipulator that detects ripe tomatoes with a camera and moves its arm to pick them.\nI led perception and manipulation in a team of three: YOLOv8 detection on a Jetson Orin Nano, 3D localisation from RealSense depth, and the inverse kinematics and servo control that move the arm to the fruit.',
+      'A ROS 2 mobile manipulator that detects ripe tomatoes with a camera and moves its arm to pick them.\nI led perception and manipulation in a team of three: YOLOv8 detection on a Jetson Orin Nano, 3D localisation from RealSense depth, and the inverse kinematics and servo control that move the arm to the fruit.\nThe detector reaches an F1 score of 0.91–0.92 and runs in under 10 ms per frame with TensorRT.',
     tech: ['ROS 2', 'YOLOv8', 'Jetson Orin Nano', 'RealSense D435', 'Arduino'],
     repo: 'https://github.com/ppranav04/agrirover',
     media: [
