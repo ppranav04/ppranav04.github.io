@@ -52,7 +52,7 @@ const { title, author, color, size = 'sm', image, stack = [] } = Astro.props;
       linear-gradient(160deg, rgba(255, 255, 255, 0.08), transparent 45%),
       var(--c);
     border: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 4px 12px rgba(15, 20, 24, 0.18);
     color: #e5e4e2;
     overflow: hidden;
   }
@@ -98,12 +98,11 @@ const { title, author, color, size = 'sm', image, stack = [] } = Astro.props;
   }
 
   .t {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.05rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    text-transform: lowercase;
+    font-family: var(--font-serif);
+    font-weight: 400;
+    font-size: 1.15rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
   .rule {
@@ -120,7 +119,7 @@ const { title, author, color, size = 'sm', image, stack = [] } = Astro.props;
   }
 
   .lg .t {
-    font-size: 1.4rem;
+    font-size: 1.5rem;
   }
 
   .lg .a {

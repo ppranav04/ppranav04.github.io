@@ -1,7 +1,8 @@
 ---
 import { render } from 'astro:content';
-import Writing from '../../layouts/Writing.astro';
+import WritingLayout from '../../layouts/WritingLayout.astro';
 import { getPosts, readingTime, fmtDate } from '../../lib/writing';
+import { profile } from '../../data/site';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -10,54 +11,44 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const p = post.data;
 ---
 
-<Writing title={`${post.data.title} - Pranav`} description={post.data.description} tab="blog" tabs={false}>
+<WritingLayout title={`${p.title} - ${profile.name}`} description={p.description} tab="blog" back>
   <article>
-    <div class="meta">
-      <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time>
-      <span>· {readingTime(post.body)} min read</span>
-    </div>
-    <h1>{post.data.title}</h1>
-    {
-      post.data.tags.length > 0 && (
-        <ul class="tags">
-          {post.data.tags.map((t) => (
-            <li>#{t}</li>
-          ))}
-        </ul>
-      )
-    }
+    <p class="meta">
+      <time datetime={p.date.toISOString()}>{fmtDate(p.date)}</time> · {readingTime(post.body)} min read
+    </p>
+    <h1>{p.title}</h1>
+    {p.tags.length > 0 && <p class="meta tags">{p.tags.join(' · ')}</p>}
     <div class="prose">
       <Content />
     </div>
   </article>
-</Writing>
+</WritingLayout>
 
 <style>
+  article {
+    margin-top: 2rem;
+  }
+
   .meta {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
+    margin: 0;
     color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
 
   h1 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
-    line-height: 1.1;
-    margin: 0.6rem 0 0.8rem;
+    margin: 0.5rem 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.875rem, 5vw, 2.5rem);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
   }
 
   .tags {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 2rem;
-    display: flex;
-    gap: 0.8rem;
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--slate);
+    margin-bottom: 2.5rem;
   }
 </style>

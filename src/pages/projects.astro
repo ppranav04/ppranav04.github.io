@@ -1,0 +1,17 @@
+---
+import Layout from '../layouts/PaperLayout.astro';
+import Header from '../components/paper/Header.astro';
+import Projects from '../components/paper/Projects.astro';
+import Footer from '../components/paper/Footer.astro';
+import { profile } from '../data/site';
+---
+
+<Layout theme="time" title={`Projects - ${profile.name}`} description={`Robotics projects by ${profile.name}`}>
+  <div class="column">
+    <Header />
+    <main>
+      <Projects page />
+    </main>
+    <Footer />
+  </div>
+</Layout>
