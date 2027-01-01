@@ -117,6 +117,20 @@ main .banner-wrap .banner blockquote {
   white-space: nowrap;
 }
 
+/* phones: shrink the quote with the banner so it never runs into the figure on narrow screens,
+   and ignore Android's enlarged-text setting here (the drawing can't grow to match) */
+@media (max-width: 640px) {
+  main .banner-wrap .banner {
+    container-type: inline-size;
+  }
+
+  main .banner-wrap .banner blockquote {
+    font-size: min(5.8cqw, clamp(1.25rem, 3.6vw, 2rem));
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+}
+
 .btn {
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--line);
